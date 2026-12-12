@@ -33,6 +33,10 @@ def git(path: Path, *args: str) -> str:
 
 def link_errors(root: Path, index: Path) -> list[str]:
     errors = []
+    try:
+        index = checked_path(root, str(index.relative_to(root)))
+    except ValueError as error:
+        return [str(error)]
     if not index.is_file():
         return [f'missing context index: {index.relative_to(root)}']
     for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', index.read_text()):
@@ -53,12 +57,16 @@ def audit(root: Path = ROOT, track: str | None = None) -> list[str]:
     root = root.resolve()
     errors: list[str] = []
     try:
-        lock = json.loads((root / 'tooling/conductor-lock.json').read_text())
+        lock = json.loads(checked_path(root, 'tooling/conductor-lock.json').read_text())
+        if not isinstance(lock, dict):
+            raise ValueError('Conductor lock must be a JSON object')
         commit = lock['commit']
         if not re.fullmatch(r'[0-9a-f]{40}', commit):
             raise ValueError('Conductor lock requires an immutable commit')
         module = checked_path(root, lock['path'])
-        descriptor = json.loads((module / 'gemini-extension.json').read_text())
+        descriptor = json.loads(checked_path(root, str(module.relative_to(root) / 'gemini-extension.json')).read_text())
+        if not isinstance(descriptor, dict):
+            raise ValueError('Conductor descriptor must be a JSON object')
         if descriptor.get('name') != 'conductor' or descriptor.get('version') != lock['version']:
             errors.append('installed Conductor name/version differs from the lock')
         if git(module, 'rev-parse', 'HEAD') != commit:
@@ -69,7 +77,7 @@ def audit(root: Path = ROOT, track: str | None = None) -> list[str]:
         if git(module, 'status', '--porcelain', '--untracked-files=all'):
             errors.append('installed Conductor checkout is modified')
         for command in COMMANDS:
-            path = module / 'commands/conductor' / f'{command}.toml'
+            path = checked_path(root, str(module.relative_to(root) / 'commands/conductor' / f'{command}.toml'))
             prompt = tomllib.loads(path.read_text()).get('prompt')
             if not isinstance(prompt, str) or not prompt.strip():
                 errors.append(f'Conductor command has no prompt: {command}')
@@ -77,9 +85,12 @@ def audit(root: Path = ROOT, track: str | None = None) -> list[str]:
         errors.append(f'Conductor installation unavailable: {error}; run git submodule update --init .repo-tools/conductor')
 
     for name in CONTEXT:
-        path = root / 'conductor' / name
-        if not path.is_file() or not path.read_text().strip():
-            errors.append(f'missing or empty context: conductor/{name}')
+        try:
+            path = checked_path(root, f'conductor/{name}')
+            if not path.is_file() or not path.read_text().strip():
+                errors.append(f'missing or empty context: conductor/{name}')
+        except (OSError, ValueError) as error:
+            errors.append(str(error))
     errors.extend(link_errors(root, root / 'conductor/index.md'))
     if track is not None:
         try:
@@ -87,17 +98,19 @@ def audit(root: Path = ROOT, track: str | None = None) -> list[str]:
                 raise ValueError('track must be a single directory identifier')
             folder = checked_path(root, f'conductor/tracks/{track}')
             for name in ('index.md', 'spec.md', 'plan.md', 'metadata.json'):
-                if not (folder / name).is_file():
+                if not checked_path(root, f'conductor/tracks/{track}/{name}').is_file():
                     errors.append(f'missing track file: {track}/{name}')
-            metadata = json.loads((folder / 'metadata.json').read_text())
+            metadata = json.loads(checked_path(root, f'conductor/tracks/{track}/metadata.json').read_text())
+            if not isinstance(metadata, dict):
+                raise ValueError('track metadata must be a JSON object')
             if metadata.get('track_id') != track:
                 errors.append('track metadata identifier differs from its directory')
             if metadata.get('status') not in ('new', 'in_progress', 'blocked', 'completed'):
                 errors.append('track has an unsupported status')
-            plan = (folder / 'plan.md').read_text()
+            plan = checked_path(root, f'conductor/tracks/{track}/plan.md').read_text()
             if metadata.get('status') == 'completed' and re.search(r'^\s*- \[[ ~!]\]', plan, re.MULTILINE):
                 errors.append('completed track still contains unfinished tasks')
-            if f'tracks/{track}/' not in (root / 'conductor/tracks.md').read_text():
+            if f'tracks/{track}/' not in checked_path(root, 'conductor/tracks.md').read_text():
                 errors.append('track is absent from the tracks registry')
             errors.extend(link_errors(root, folder / 'index.md'))
         except (OSError, ValueError, KeyError, TypeError) as error:
@@ -119,13 +132,13 @@ def main() -> int:
     if args.action == 'prompt':
         if args.command is None:
             parser.error('prompt requires a command name')
-        lock = json.loads((ROOT / 'tooling/conductor-lock.json').read_text())
-        path = checked_path(ROOT, lock['path']) / 'commands/conductor' / f'{args.command}.toml'
+        lock = json.loads(checked_path(ROOT, 'tooling/conductor-lock.json').read_text())
+        path = checked_path(ROOT, f"{lock['path']}/commands/conductor/{args.command}.toml")
         print(tomllib.loads(path.read_text())['prompt'])
     elif args.action == 'status':
-        print((ROOT / 'conductor/tracks.md').read_text())
+        print(checked_path(ROOT, 'conductor/tracks.md').read_text())
         if args.track:
-            print((ROOT / 'conductor/tracks' / args.track / 'plan.md').read_text())
+            print(checked_path(ROOT, f'conductor/tracks/{args.track}/plan.md').read_text())
     else:
         print('Conductor installation and context checks passed; deployment status is recorded in each track.')
     return 0

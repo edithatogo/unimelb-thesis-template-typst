@@ -184,18 +184,57 @@ def source_snapshot(source_root, expected_revision, expected_tree, logs):
                 "dirty-source", "A clean source checkout is required for a native execution receipt.")
         entries = git(["ls-files", "--stage", "-z"], "files").split("\0")
     files = []
-    for entry in entries:
-        if not entry:
-            continue
-        metadata, relative = entry.split("\t", 1)
+
+    def append_regular(metadata, relative):
         mode, git_blob, stage = metadata.split(" ")
         require(stage == "0" and mode in ("100644", "100755"),
-                "unsupported-source-entry", "Unmerged entries, links and submodules are not supported.")
+                "unsupported-source-entry", "Unmerged entries, links and nested submodules are not supported.")
         path = confined_file(source_root, relative)
         content = path.read_bytes()
         observed_blob = hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest()
         require(observed_blob == git_blob, "source-content-drift", "A tracked file differs from its Git object.")
         files.append({"path": relative, "sha256": hashlib.sha256(content).hexdigest(), "git_blob": git_blob, "mode": mode})
+
+    for entry in entries:
+        if not entry:
+            continue
+        metadata, relative = entry.split("\t", 1)
+        mode, git_blob, stage = metadata.split(" ")
+        if mode != "160000":
+            append_regular(metadata, relative)
+            continue
+        # The immutable superproject tree already binds this gitlink. Include
+        # each actual module file in the existing regular-file schema as well;
+        # neither an uninitialized module nor a hidden dirty checkout is evidence.
+        require(stage == "0" and relative == ".repo-tools/conductor",
+                "unsupported-source-entry", "Only the explicitly pinned Conductor submodule is supported.")
+        lock = read_json(confined_file(source_root, "tooling/conductor-lock.json"))
+        require(isinstance(lock, dict) and lock.get("path") == relative
+                and lock.get("commit") == git_blob
+                and lock.get("repository") == "https://github.com/gemini-cli-extensions/conductor",
+                "submodule-identity", "The Conductor gitlink must match its checked-in upstream lock.")
+        module = source_root / relative
+        require(not any(p.is_symlink() for p in (module, *module.parents)
+                        if p != source_root and p.is_relative_to(source_root))
+                and module.is_dir() and module.resolve().is_relative_to(source_root),
+                "unsafe-path", "The installed Conductor directory cannot traverse links.")
+        with command_logs(Path(logs) / "conductor"):
+            def module_git(arguments, name):
+                try:
+                    return runner.run(["git", "--no-optional-locks", "-C", str(module), *arguments], name + ".log", commands)
+                except runner.VerificationError as exc:
+                    raise ReceiptError("source-probe-failed", "The bounded Conductor source probe failed.") from exc
+            require(Path(module_git(["rev-parse", "--show-toplevel"], "root").strip()).resolve() == module
+                    and module_git(["rev-parse", "HEAD"], "revision").strip() == git_blob,
+                    "submodule-identity", "Initialize the exact pinned Conductor checkout before producing evidence.")
+            require(not module_git(["status", "--porcelain=v1", "--untracked-files=all"], "state").strip(),
+                    "dirty-source", "A modified Conductor checkout cannot produce execution evidence.")
+            module_entries = module_git(["ls-files", "--stage", "-z"], "files").split("\0")
+        require(any(module_entries), "empty-source", "The pinned Conductor checkout must contain tracked files.")
+        for module_entry in module_entries:
+            if module_entry:
+                module_metadata, module_relative = module_entry.split("\t", 1)
+                append_regular(module_metadata, relative + "/" + safe_relative(module_relative))
     files.sort(key=lambda x: x["path"])
     require(files, "empty-source", "An empty source inventory is not execution evidence.")
     return {"repository": REPOSITORY, "revision": revision, "tree": tree, "dirty": False,

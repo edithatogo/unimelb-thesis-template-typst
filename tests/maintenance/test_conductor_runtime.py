@@ -79,6 +79,15 @@ class ConductorRuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checked_path(self.root, 'outside/other')
 
+    def test_status_cannot_read_an_external_tracks_registry(self):
+        with tempfile.TemporaryDirectory() as outside:
+            external = Path(outside) / 'tracks.md'
+            external.write_text('- [~] [Example](tracks/example/index.md)\n')
+            registry = self.root / 'conductor/tracks.md'
+            registry.unlink()
+            registry.symlink_to(external)
+            self.assertTrue(any('path escapes' in error for error in audit(self.root, 'example')))
+
 
 if __name__ == '__main__':
     unittest.main()
