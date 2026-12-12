@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "scope": "Direct imports in maintained Typst runtime and examples; the native verifier separately observes the actual transitive package closure.",
+  "compiler": "0.15.1",
+  "packages": [
+    {
+      "name": "cetz",
+      "version": "0.5.3",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/cetz?ref=main"
+    },
+    {
+      "name": "codly",
+      "version": "2.0.0",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/codly?ref=main"
+    },
+    {
+      "name": "i-figured",
+      "version": "0.2.4",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/i-figured?ref=main"
+    },
+    {
+      "name": "tablex",
+      "version": "0.0.9",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/tablex?ref=main"
+    },
+    {
+      "name": "unify",
+      "version": "0.8.1",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/unify?ref=main"
+    },
+    {
+      "name": "theorion",
+      "version": "0.6.0",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/theorion?ref=main"
+    },
+    {
+      "name": "fletcher",
+      "version": "0.6.0",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/fletcher?ref=main"
+    },
+    {
+      "name": "lovelace",
+      "version": "0.3.1",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/lovelace?ref=main"
+    },
+    {
+      "name": "numbly",
+      "version": "0.1.0",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/numbly?ref=main"
+    },
+    {
+      "name": "zebraw",
+      "version": "0.6.3",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/zebraw?ref=main"
+    },
+    {
+      "name": "equate",
+      "version": "0.3.4",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/equate?ref=main"
+    },
+    {
+      "name": "showybox",
+      "version": "2.0.4",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/showybox?ref=main"
+    },
+    {
+      "name": "codetastic",
+      "version": "0.2.2",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/codetastic?ref=main"
+    },
+    {
+      "name": "glossarium",
+      "version": "0.5.10",
+      "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/glossarium?ref=main"
+    }
+  ]
+}

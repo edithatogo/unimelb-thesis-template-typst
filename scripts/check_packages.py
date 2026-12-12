@@ -1,130 +1,54 @@
 #!/usr/bin/env python3
-"""
-Package Version Checker
-Checks for outdated Typst packages and suggests updates.
-"""
+"""Check direct runtime pins against a dated official-registry inventory, offline."""
+from __future__ import annotations
 
-import os
-import sys
-import re
+import json
 from pathlib import Path
+import re
+import sys
 
-def check_typst_packages():
-    """Check for Typst packages used in the template."""
-    packages = {}
+ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ''):
+    sys.path.insert(0, str(ROOT))
+from scripts.package_template import PackageError, RUNTIME_PATHS, source_bytes
 
-    # Scan all .typ files for package imports
-    typst_files = list(Path('.').rglob('*.typ'))
+IMPORT = re.compile(r'#import\s+"@preview/([a-z0-9-]+):([^"\s]+)"')
+VERSION = re.compile(r'\d+\.\d+\.\d+')
 
-    for file_path in typst_files:
-        try:
-            with open(file_path, 'r') as f:
-                content = f.read()
 
-            # Find package imports
-            import_pattern = r'#import "@preview/([^:]+):([^"]+)"'
-            matches = re.findall(import_pattern, content)
+def check(root: Path = ROOT) -> tuple[str, int]:
+    inventory = json.loads(source_bytes(root, 'tooling/typst-packages.json'))
+    if not isinstance(inventory, dict) or inventory.get('schema_version') != 1:
+        raise ValueError('Unsupported package observation inventory')
+    expected = {}
+    for row in inventory['packages']:
+        name, version = row['name'], row['version']
+        if name in expected or not VERSION.fullmatch(version):
+            raise ValueError('Duplicate or unpinned package observation: ' + name)
+        if row['registry_source'] != f'https://api.github.com/repos/typst/packages/contents/packages/preview/{name}?ref=main':
+            raise ValueError('Package observation needs the official registry source: ' + name)
+        expected[name] = version
+    observed = {}
+    for relative in RUNTIME_PATHS:
+        for name, version in IMPORT.findall(source_bytes(root, relative).decode('utf-8')):
+            if name in observed and observed[name] != version:
+                raise ValueError('Conflicting direct package versions: ' + name)
+            observed[name] = version
+    if not observed or observed != expected:
+        raise ValueError('Direct runtime imports differ from tooling/typst-packages.json; research and qualify the changed pins')
+    return inventory['observed_on'], len(observed)
 
-            for package, version in matches:
-                if package not in packages:
-                    packages[package] = version
-                elif packages[package] != version:
-                    print(f"⚠️  Version mismatch for {package}: {packages[package]} vs {version}")
 
-        except Exception as e:
-            print(f"Error reading {file_path}: {e}")
-
-    return packages
-
-def check_package_updates(packages):
-    """Check if packages have newer versions available."""
-    print("🔍 Checking for package updates...")
-
-    updates_available = []
-
-    for package, current_version in packages.items():
-        try:
-            # This is a simplified check - in practice you'd query the Typst package registry
-            print(f"📦 {package}: {current_version} (checking...)")
-
-            # For now, just report current versions
-            # In a real implementation, you'd check against the Typst preview registry
-
-        except Exception as e:
-            print(f"❌ Error checking {package}: {e}")
-
-    return updates_available
-
-def validate_package_usage():
-    """Validate that packages are used correctly."""
-    issues = []
-
-    # Check for common package usage issues
-    typst_files = list(Path('.').rglob('*.typ'))
-
-    for file_path in typst_files:
-        try:
-            with open(file_path, 'r') as f:
-                content = f.read()
-
-            # Check for unused imports (simplified check)
-            imports = re.findall(r'#import "@preview/([^:]+):([^"]+)"', content)
-            used_packages = set()
-
-            for package, _ in imports:
-                if package in content:
-                    used_packages.add(package)
-
-            for package, _ in imports:
-                if package not in used_packages:
-                    issues.append(f"Potentially unused import: {package} in {file_path}")
-
-        except Exception as e:
-            issues.append(f"Error analyzing {file_path}: {e}")
-
-    return issues
-
-def main():
-    """Main package checking function."""
-    print("📦 Checking Typst Package Versions")
-    print("=" * 40)
-
-    # Check packages
-    packages = check_typst_packages()
-
-    if not packages:
-        print("❌ No packages found in the template")
-        # Consider this an error for CI so maintainers notice missing imports
-        return 2
-
-    print(f"Found {len(packages)} packages:")
-    for package, version in packages.items():
-        print(f"  • {package}: {version}")
-
-    print()
-
-    # Check for updates
-    updates = check_package_updates(packages)
-
-    print()
-
-    # Validate usage
-    issues = validate_package_usage()
-
-    if issues:
-        print("⚠️  Package usage issues:")
-        for issue in issues:
-            print(f"  - {issue}")
-        # Return non-zero so CI can fail the job and require fixes
-        return 3
-    else:
-        print("✅ No package usage issues found")
-
-    print()
-    print("=" * 40)
-    print("Package check complete!")
-
+def main() -> int:
+    try:
+        date, count = check()
+    except (KeyError, TypeError, ValueError, OSError, PackageError) as error:
+        print('Package inventory failed: ' + str(error), file=sys.stderr)
+        return 1
+    print(f'{count} direct runtime imports match official registry observations from {date}.')
+    print('This offline check does not query current releases, prove package usage, or replace native validation.')
     return 0
 
+
 if __name__ == '__main__':
-    sys.exit(main())
+    raise SystemExit(main())

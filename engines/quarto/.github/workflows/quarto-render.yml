@@ -1,0 +1,33 @@
+name: Render Quarto Project
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Audit runner network activity
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
+        with:
+          version: "1.11.9"
+      - name: Install PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends qpdf poppler-utils
+      - name: Verify both Typst and HTML books from fresh source
+        run: |
+          python3 scripts/verify.py --format unimelb-typst
+          python3 scripts/verify.py --format html

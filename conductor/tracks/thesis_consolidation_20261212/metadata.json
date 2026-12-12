@@ -6,7 +6,11 @@
   "coordinator": "edithatogo/repository-standards",
   "coordinating_track": "template_consolidation_20261212",
   "receiver": "edithatogo/unimelb-thesis-template-typst",
-  "donors": ["edithatogo/unimelb-thesis-template-latex", "edithatogo/unimelb-thesis-template-quarto"],
-  "source_import_status": "pending-substantive-pr-merges",
-  "retirement_status": "not-performed"
+  "donors": [
+    "edithatogo/unimelb-thesis-template-latex",
+    "edithatogo/unimelb-thesis-template-quarto"
+  ],
+  "source_import_status": "exact-merged-source-imported-receiving-qualification-pending",
+  "retirement_status": "not-performed",
+  "receiving_preparation_merge": "b8c8f186fb47d5f4814470aa3f49d1a0e9fd6e09"
 }

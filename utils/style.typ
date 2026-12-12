@@ -4,20 +4,20 @@
 #import "./fonts.typ": font-theme, font-themes
 
 // Package imports
-#import "@preview/cetz:0.5.2"
-#import "@preview/codly:1.3.0": *
+#import "@preview/cetz:0.5.3"
+#import "@preview/codly:2.0.0" as codly
 #import "@preview/i-figured:0.2.4"
-#import "@preview/tablex:0.0.8": gridx, hlinex, tablex, vlinex
-#import "@preview/unify:0.7.0": unit
-#import "@preview/theorion:0.4.0": *
-#import "@preview/fletcher:0.5.1" as fletcher: diagram, edge, node
-#import "@preview/lovelace:0.3.0": *
+#import "@preview/tablex:0.0.9": gridx, hlinex, tablex, vlinex
+#import "@preview/unify:0.8.1": unit
+#import "@preview/theorion:0.6.0": *
+#import "@preview/fletcher:0.6.0" as fletcher: diagram, edge, node
+#import "@preview/lovelace:0.3.1": *
 #import "@preview/numbly:0.1.0": numbly
-#import "@preview/zebraw:0.4.0": zebraw
-#import "@preview/equate:0.2.1": *
-#import "@preview/showybox:2.0.1": showybox
+#import "@preview/zebraw:0.6.3": zebraw
+#import "@preview/equate:0.3.4": *
+#import "@preview/showybox:2.0.4": showybox
 #import "@preview/codetastic:0.2.2": qrcode
-#import "@preview/glossarium:0.5.1": gls, glspl, make-glossary, print-glossary
+#import "@preview/glossarium:0.5.10": gls, glspl, make-glossary, print-glossary
 
 #let make-thesis-style(font_theme: "unimelb", profile: "default") = {
   let fonts = font-theme(name: font_theme)
@@ -150,9 +150,9 @@
 // =================================
 
 // Configure codly for code highlighting with comprehensive language support
-#show: codly-init.with()
+#show raw.where(block: true): codly.new
 
-#codly(
+#show: codly.lang-set_(
   languages: (
     rust: (name: "Rust", icon: "🦀", color: rgb("#000000")),
     python: (name: "Python", icon: "🐍", color: rgb("#3776AB")),
@@ -169,9 +169,8 @@
   ),
   display-name: true,
   display-icon: true,
-  zebra-fill: rgb("#f8f8f8"),
-  radius: 3pt,
 )
+#show: codly.line-set_(fill: (rgb("#f8f8f8"), none), radius: 3pt)
 
 // Enhanced code block with captioning and consistent styling
 #let code-block(
