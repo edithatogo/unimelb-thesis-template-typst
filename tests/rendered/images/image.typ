@@ -6,7 +6,9 @@
   path("assets/control.jpg")
 } else if resource == "bytes" {
   read("assets/control.jpg", encoding: none)
-} else { "/tests/rendered/images/assets/control." + resource }
+} else {
+  "/tests/rendered/images/assets/control." + resource
+}
 IMAGE INPUT CONTROL
 
 #thesis-image(

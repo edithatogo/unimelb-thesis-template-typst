@@ -44,3 +44,8 @@ full Typst verification and actual receipt/tamper controls, coverage, privacy an
 CodeQL. Four profile wrappers identified the shared formatter's incorrect scope
 over Quarto partials. The scope-aware formatter update must pass before the
 receiving PR is merged; this failure is not waived.
+
+Typstyle 0.15.4 correctly honors the two partial exclusions. Its formatter
+generated mechanical inline-code block layout updates in seventeen native Typst
+files; the exact formatter now passes locally without changing imported donor
+bytes. Full receiving checks remain mandatory on the resulting commit.

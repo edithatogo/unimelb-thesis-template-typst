@@ -8,8 +8,13 @@
   locale: "en",
 )
 #if requested != "omitted" {
-  ctx.insert("show_logo", if requested == "true" { true } else if requested
-    == "false" { false } else { requested })
+  ctx.insert("show_logo", if requested == "true" {
+    true
+  } else if requested == "false" {
+    false
+  } else {
+    requested
+  })
 }
 #title-page(
   ctx,

@@ -326,6 +326,7 @@ coverage:
 	$(PYTHON) -m coverage run --append -m unittest discover -s tests/contract -v
 	$(PYTHON) -m coverage run --append -m scripts.thesis_contract check --report build/contract/report.json
 	$(PYTHON) -m coverage run --append -m scripts.thesis_contract normalize --set double_sided=false --output build/contract/normalized-example.json
+	$(PYTHON) -m coverage run --append -m scripts.check_packages
 	$(PYTHON) -m coverage xml -o build/coverage.xml
 	$(PYTHON) -m coverage json -o build/coverage.json
 	$(PYTHON) -m coverage report --show-missing --fail-under=80

@@ -29,7 +29,9 @@
         message: "Invalid manual index page reference: " + token,
       )
       let ends = token.split("-").map(int)
-      if ends.len() == 1 { result.push(ends.first()) } else {
+      if ends.len() == 1 {
+        result.push(ends.first())
+      } else {
         assert(
           ends.last() >= ends.first() and ends.last() - ends.first() <= 10000,
           message: "Manual index range must be ordered and contain at most 10001 pages.",

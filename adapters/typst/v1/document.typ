@@ -10,7 +10,9 @@
 #let draft-value(value, description) = {
   if value == none or value == "" {
     "[Draft " + description + " not supplied]"
-  } else { value }
+  } else {
+    value
+  }
 }
 
 #let contract-document(configuration, body) = {

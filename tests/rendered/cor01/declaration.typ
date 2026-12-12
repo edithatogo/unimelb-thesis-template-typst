@@ -14,12 +14,16 @@ COR01 declaration #case
   thesis_title: "Synthetic declaration probe",
   degree: "Doctor of Philosophy",
   word_count: if case == "empty" { none } else { 12345 },
-  ai_usage: if case == "multiple" { "Synthetic AI disclosure alpha." } else {
+  ai_usage: if case == "multiple" {
+    "Synthetic AI disclosure alpha."
+  } else {
     none
   },
   third_party_assistance: if case == "multiple" {
     "Synthetic human disclosure beta."
-  } else { none },
+  } else {
+    none
+  },
 )
 
 Raw code control

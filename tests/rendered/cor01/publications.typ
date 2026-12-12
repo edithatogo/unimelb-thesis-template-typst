@@ -9,9 +9,13 @@
   (citation: "CitationAlpha (2026)", status: "published", consent: true),
   (citation: "CitationBeta (2025)", status: "accepted", consent: false),
 )
-#let selected = if case == "empty" { () } else if case == "one" {
+#let selected = if case == "empty" {
+  ()
+} else if case == "one" {
   entries.slice(0, 1)
-} else { entries }
+} else {
+  entries
+}
 
 COR01 publications #case
 

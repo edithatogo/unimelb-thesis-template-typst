@@ -58,7 +58,9 @@
   let loc = here()
   let pattern = loc.page-numbering()
   let value = counter(page).get().first()
-  let page-label = if pattern == none or pattern == "1" { value } else {
+  let page-label = if pattern == none or pattern == "1" {
+    value
+  } else {
     numbering(pattern, value)
   }
   register-index-term(term, (page-label,), category: category, subterm: subterm)
@@ -156,15 +158,21 @@
   let start = sorted-pages.first()
   let previous = start
   for page in sorted-pages.slice(1) {
-    if page == previous + 1 { previous = page } else {
-      ranges.push(if start == previous { str(start) } else {
+    if page == previous + 1 {
+      previous = page
+    } else {
+      ranges.push(if start == previous {
+        str(start)
+      } else {
         str(start) + "-" + str(previous)
       })
       start = page
       previous = page
     }
   }
-  ranges.push(if start == previous { str(start) } else {
+  ranges.push(if start == previous {
+    str(start)
+  } else {
     str(start) + "-" + str(previous)
   })
   ranges.join(", ")
@@ -195,12 +203,16 @@
     terms
       .keys()
       .sorted(key: term => (
-        if terms.at(term).category == none { "General" } else {
+        if terms.at(term).category == none {
+          "General"
+        } else {
           terms.at(term).category
         },
         term,
       ))
-  } else { terms.keys().sorted() }
+  } else {
+    terms.keys().sorted()
+  }
   let result = (:)
   for term in names {
     let data = terms.at(term)

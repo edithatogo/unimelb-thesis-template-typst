@@ -79,7 +79,9 @@
     // If an explicit anchor parameter was passed, prefer it
     if anchor != none {
       // Native labels resolve to destinations in the document.
-      let destination = if type(anchor) == label { anchor } else {
+      let destination = if type(anchor) == label {
+        anchor
+      } else {
         label(str(anchor))
       }
       link(destination, atext)
@@ -119,7 +121,9 @@
   if entries.len() == 0 {
     none
   } else {
-    let columns = if show_links { (3fr, auto, auto, 3fr) } else {
+    let columns = if show_links {
+      (3fr, auto, auto, 3fr)
+    } else {
       (3fr, auto, auto)
     }
     let header = if show_links {
