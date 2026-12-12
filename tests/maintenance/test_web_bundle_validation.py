@@ -59,6 +59,18 @@ class WebBundleValidationTests(unittest.TestCase):
                          hashlib.sha256((self.bundle / "index.html").read_bytes()).hexdigest())
         self.assertEqual(result["status"], "structural-validation-only")
 
+    def test_uppercase_asset_suffix_cannot_skip_content_inspection(self):
+        for name, content in (
+            ('extra.HTML', '<html lang="en"><h1>Extra</h1><script>bad()</script></html>'),
+            ('assets/extra.SVG', '<svg xmlns="http://www.w3.org/2000/svg"><script>bad()</script></svg>'),
+            ('assets/extra.CSS', '@import "https://example.test/tracker.css";'),
+        ):
+            with self.subTest(name=name):
+                path = self.write(name, content)
+                with self.assertRaises(web.WebBundleError):
+                    self.check()
+                path.unlink()
+
     def test_missing_and_ambiguous_required_pages_fail(self):
         (self.bundle / "chapters/methods.html").unlink()
         with self.assertRaises(web.WebBundleError):

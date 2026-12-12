@@ -173,9 +173,9 @@ def _inventory(root, forbidden):
         total += len(data)
         if len(data) > 12 * 1024 * 1024 or total > 96 * 1024 * 1024 or len(files) >= 2000:
             raise WebBundleError("bundle-limit-exceeded")
-        if name.endswith(".svg"):
+        if name.lower().endswith(".svg"):
             _svg_oracle(data)
-        if name.endswith(".css") and (b"url(" in data.lower() or b"@import" in data.lower()):
+        if name.lower().endswith(".css") and (b"url(" in data.lower() or b"@import" in data.lower()):
             raise WebBundleError("unreviewed-css-resource")
         files[name] = data
     return files
@@ -200,7 +200,7 @@ def inspect_bundle(root, *, required_pages=("index.html",), forbidden=()):
         raise WebBundleError("missing-required-page")
     documents = {}
     for name, data in files.items():
-        if not name.endswith(".html"):
+        if not name.lower().endswith(".html"):
             continue
         try:
             text = data.decode("utf-8")

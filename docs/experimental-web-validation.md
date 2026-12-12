@@ -10,8 +10,13 @@ A locally provisioned compatible Typst CLI can attempt an experimental build:
     typst compile --features bundle,html --format bundle --root . experiments/web/synthetic-bundle.typ build/experimental-web
     python -m scripts.web_bundle_validation --root build/experimental-web --expect index.html --expect chapters/methods.html
 
-The exporter invocation itself requires current compiler qualification; it has
-**not** been established by the structural tests. The Python verifier accepts
+The exporter invocation was executed with the official Typst 0.15.1 Linux
+binary during PR reconciliation. It produces both HTML pages. Its default
+inline styling currently fails this verifier with `active-html-content`;
+the complete generated bundle is therefore **not qualified for publication**.
+The structural unit suite is independently qualified using explicit synthetic
+HTML and includes uppercase asset suffixes so case cannot bypass inspection.
+The Python verifier accepts
 an existing directory and makes **no network requests or deployments**.
 
 ## Structural acceptance
