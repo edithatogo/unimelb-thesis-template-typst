@@ -175,9 +175,9 @@ def project(manifest, source_root, destination, *, target: str):
             included += 1
     # Every content fragment is a string literal; hostile Typst tokens cannot
     # become imports/functions, and no original source path is referenced.
-    source = ("// UMTHESIS rights-projected literal text. Not a complete thesis.\\n"
-              + "\\n".join("#par(" + _quoted(piece) + ")" for piece in paragraphs)
-              + "\\n").encode("utf-8")
+    source = ("// UMTHESIS rights-projected literal text. Not a complete thesis.\n"
+              + "\n".join("#par(" + _quoted(piece) + ")" for piece in paragraphs)
+              + "\n").encode("utf-8")
     report = {
         "schema_version": 1,
         "target": target,
@@ -195,7 +195,7 @@ def project(manifest, source_root, destination, *, target: str):
     try:
         (stage / "main.typ").write_bytes(source)
         (stage / "projection.json").write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         if output.exists() or output.is_symlink():
             raise ProjectionError("destination-already-exists")

@@ -64,6 +64,10 @@ class RightsProjectionTests(unittest.TestCase):
                          ["main.typ", "projection.json"])
         self.assertEqual(result["main_sha256"],
                          hashlib.sha256((self.out / "main.typ").read_bytes()).hexdigest())
+        lines = (self.out / "main.typ").read_text().splitlines()
+        self.assertTrue(lines[0].startswith('// UMTHESIS'))
+        self.assertEqual(sum(line.startswith('#par(') for line in lines), 2)
+        self.assertEqual(json.loads((self.out / "projection.json").read_text()), result)
 
     def test_examination_contains_restricted_material_in_controlled_output(self):
         public = self.material("intro.txt", "Research introduction.", "public")
@@ -194,15 +198,15 @@ class RightsProjectionTests(unittest.TestCase):
 
     def test_cli_projection_report_contains_only_public_data(self):
         item = self.material("public.txt", "Public content.", "public")
-        secret = self.material("secret.txt", "DO-NOT-PUBLISH-SECRET", "restricted")
+        restricted_item = self.material("withheld.txt", "SYNTHETIC-WITHHELD-MARKER", "restricted")
         args = [sys.executable, "-m", "scripts.rights_projection", "--manifest",
-                str(self.manifest(item, secret)), "--source-root", str(self.source),
+                str(self.manifest(item, restricted_item)), "--source-root", str(self.source),
                 "--destination", str(self.out), "--target", "deposit-public"]
         completed = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=10)
         self.assertEqual(completed.returncode, 0, completed.stderr)
         public_report = json.loads((self.out / "projection.json").read_text())
         self.assertEqual(public_report["target"], "deposit-public")
-        for value in ("secret.txt", "DO-NOT-PUBLISH-SECRET", "private-manifest"):
+        for value in ("withheld.txt", "SYNTHETIC-WITHHELD-MARKER", "private-manifest"):
             self.assertNotIn(value, completed.stdout + json.dumps(public_report))
 
 
