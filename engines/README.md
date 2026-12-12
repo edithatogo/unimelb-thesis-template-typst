@@ -13,7 +13,9 @@ complete LaTeX and Quarto donor source trees are preserved here.
 In preserved donor instructions, “repository root” means that engine's directory.
 The receiver's top-level CI activates the native engine checks; nested donor
 `.github/workflows/` files are retained as source history and are not separate
-active workflows. Keep one top-level Renovate configuration and the receiving
+active workflows. The root CodeQL CI workflow also runs the preserved Actions/
+Python standalone zero-findings gate with uploads disabled, alongside GitHub
+default setup. Keep one top-level Renovate configuration and the receiving
 Conductor context. Engine-specific instructions still govern their source.
 
 ## Licenses and provenance

@@ -25,12 +25,13 @@ The structural delimiter scan remains advisory; Typst compilation is the syntax
 gate. Renovate, rather than the legacy package inventory script, checks updates.
 
 Coverage is line and branch execution in `scripts/preflight.py`,
+`scripts/check_packages.py`,
 `scripts/validate_template.py`, `scripts/check_repository_policy.py`,
 `scripts/thesis_contract.py`, `scripts/typst_contract_adapter.py`,
 `scripts/native_evidence.py`, `scripts/package_template.py`,
 `scripts/submission_policy.py`, `scripts/replay_build.py` and
 `scripts/requirement_evidence.py`. Both the local report and Codecov's validation-tools
-flag include these ten helpers, with the existing 80% floors. Tests use synthetic
+flag include these eleven helpers, with the existing 80% floors. Tests use synthetic
 repositories, configuration fixtures and mocked compiler failures; the separate
 build invokes real Typst. The report does not measure Typst/layout coverage, every Python helper,
 or shell-script coverage. The contract-adapter, native-evidence, package, policy,
@@ -224,3 +225,21 @@ Follow [SECURITY.md](../SECURITY.md) for confidential reports.
 [PR #9](https://github.com/edithatogo/unimelb-thesis-template-typst/pull/9) retains
 its isolated-runner, pinned-image, local-GLiNER and real-integration conditions.
 The issue #5 changes do not satisfy those conditions.
+
+
+## Thesis consolidation gate preservation
+
+The receiving migration adds three native engine lanes and restores the donor's
+standalone `CodeQL CI (actions)` and `CodeQL CI (python)` gates as a root workflow.
+The pinned analyzer scans the receiving checkout and the preserved helper rejects
+incomplete analysis or any findings. Its `upload: never` and
+`upload-database: false` retain GitHub-managed default setup as the only native
+code-scanning upload route. The receiving desired ruleset includes the eight
+existing checks, all three engine lanes and both standalone CodeQL gates.
+
+At the 13 December 2026 settings attempt, GitHub required native account
+reauthentication before saving the new required checks. The fresh readback still
+contained the eight existing checks. Until a successful settings update and full
+readback are recorded, this document does not claim enforcement of the five
+additional checks. Every added job must nevertheless succeed on the exact
+receiving candidate before this migration is merged.

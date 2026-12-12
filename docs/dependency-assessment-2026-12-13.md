@@ -83,6 +83,15 @@ workflows stay on their existing qualified immutable revisions until a new
 central receiving commit is independently qualified; a moving main reference is
 not substituted for that evidence.
 
+The restored standalone CodeQL gate pins the current official v4 action to
+`819595899d1cfe1cc8699600736abce75d59edb3`. The observed
+[v4 tag](https://api.github.com/repos/github/codeql-action/git/ref/tags/v4)
+peeled through its
+[annotated tag object](https://api.github.com/repos/github/codeql-action/git/tags/89716f1c7b395d312f59b6b513cd0a36c87abca5)
+to that commit. Security-extended Actions and Python queries must produce
+complete zero-findings standalone SARIF. Uploads remain disabled so GitHub's
+existing default setup continues to own native code-scanning uploads.
+
 ## Useful choices and explicit limits
 
 Typst remains the default small author starter: local package installation,

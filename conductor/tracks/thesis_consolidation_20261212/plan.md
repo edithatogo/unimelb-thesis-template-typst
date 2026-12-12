@@ -49,3 +49,15 @@ Typstyle 0.15.4 correctly honors the two partial exclusions. Its formatter
 generated mechanical inline-code block layout updates in seventeen native Typst
 files; the exact formatter now passes locally without changing imported donor
 bytes. Full receiving checks remain mandatory on the resulting commit.
+
+
+Exact receiving candidate fa10e840cfa9d2c1dad7b5871c55fd38a4356d70 passed all
+four Typst profiles, three native engine lanes, full verification and ordinary
+checks. Codecov's separate patch result reported 77.50% against the unchanged
+80% floor; the follow-up adds real malformed-inventory, trusted-registry and CLI
+behavior tests. Review also identified the inert nested donor CodeQL workflow.
+Its Actions/Python standalone zero-findings contract is activated at root with
+the adjusted helper path, current pinned analyzer and uploads still disabled.
+Both new jobs and coverage must qualify before merge. The five added desired
+required checks are not yet active: GitHub's save requires account reauthentication
+and the settings readback still contains the original eight checks.

@@ -84,6 +84,14 @@
           {
             "context": "Quarto LuaLaTeX books",
             "integration_id": 15368
+          },
+          {
+            "context": "CodeQL CI (actions)",
+            "integration_id": 15368
+          },
+          {
+            "context": "CodeQL CI (python)",
+            "integration_id": 15368
           }
         ]
       }

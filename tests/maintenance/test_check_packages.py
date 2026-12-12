@@ -1,8 +1,12 @@
 """Direct package drift must fail without pretending to query remote versions."""
 import json
+from contextlib import redirect_stderr, redirect_stdout
+from functools import partial
+from io import StringIO
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from scripts import check_packages
 
@@ -64,6 +68,44 @@ class PackageInventoryTests(unittest.TestCase):
                 check_packages.check(self.root)
         finally:
             outside.unlink()
+
+    def test_observation_requires_supported_schema_and_official_source(self):
+        original = json.loads(self.inventory.read_text())
+        invalid = [([], 'Unsupported'),
+                   (dict(original, schema_version=2), 'Unsupported')]
+        untrusted = dict(original)
+        untrusted['packages'] = [dict(original['packages'][0],
+            registry_source='https://untrusted.example/codly')]
+        invalid.append((untrusted, 'official registry'))
+        for document, expected in invalid:
+            with self.subTest(document=document):
+                self.inventory.write_text(json.dumps(document))
+                with self.assertRaisesRegex(ValueError, expected):
+                    check_packages.check(self.root)
+
+    def test_cli_reports_real_inventory_failure_without_success_message(self):
+        # Only relocate the repository input; the checker and CLI run unmocked.
+        checker = partial(check_packages.check, self.root)
+        for content in ('{malformed', '{}', '[]'):
+            with self.subTest(content=content):
+                self.inventory.write_text(content)
+                output, errors = StringIO(), StringIO()
+                with mock.patch.object(check_packages, 'check', checker), \
+                        redirect_stdout(output), redirect_stderr(errors):
+                    self.assertEqual(check_packages.main(), 1)
+                self.assertEqual(output.getvalue(), '')
+                self.assertIn('Package inventory failed:', errors.getvalue())
+
+    def test_cli_success_names_observation_date_and_offline_limits(self):
+        output, errors = StringIO(), StringIO()
+        with mock.patch.object(check_packages, 'check',
+                partial(check_packages.check, self.root)), \
+                redirect_stdout(output), redirect_stderr(errors):
+            self.assertEqual(check_packages.main(), 0)
+        self.assertIn('1 direct runtime imports', output.getvalue())
+        self.assertIn('2026-12-13', output.getvalue())
+        self.assertIn('does not query current releases', output.getvalue())
+        self.assertEqual(errors.getvalue(), '')
 
 
 if __name__ == '__main__':
