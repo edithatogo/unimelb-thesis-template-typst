@@ -37,3 +37,10 @@ claimed by this source-level record.
 [Dependency choices](../../../docs/dependency-assessment-2026-12-13.md) record
 current official versions and their limits. [Backlog](backlog.md) preserves the
 open donor requests without declaring them complete.
+
+Receiving import PR #44 is published. Its first candidate
+6b058794a8ce198894c35a99b4a2abf5077a710c passed all three new native engine lanes,
+full Typst verification and actual receipt/tamper controls, coverage, privacy and
+CodeQL. Four profile wrappers identified the shared formatter's incorrect scope
+over Quarto partials. The scope-aware formatter update must pass before the
+receiving PR is merged; this failure is not waived.

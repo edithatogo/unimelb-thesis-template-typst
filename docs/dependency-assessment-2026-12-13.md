@@ -108,3 +108,16 @@ The receiver's offline-security PR #9 still requires its real isolated runner,
 image/model provenance and vulnerability/privacy/integration evidence. Donor-only
 rollout drafts were superseded under the owner's approval, with those unfinished
 requirements retained in the receiving track.
+
+## Native formatter and Quarto partials
+
+The first receiving profile check exposed a real language-boundary defect: the
+older shared formatter walked into Quarto's Pandoc template partials. The
+[current typstyle 0.15.4 release](https://github.com/typstyle-rs/typstyle/releases/tag/v0.15.4)
+provides ignore-aware directory discovery; its Linux musl binary is pinned to
+SHA256 `3a07eccb9e7153354015b13911a50cbcc07c2b10afaf753e1f41e54076793537`.
+The receiver excludes exactly its two declared Quarto template-partial files
+from that formatter, while its actual native Quarto render lanes still check
+them. All native Typst library, starter and fixture files remain in formatter
+scope. The [versioned upstream documentation](https://github.com/typstyle-rs/typstyle/blob/v0.15.4/README.md)
+explains that directory discovery applies `.ignore` even to tracked files.

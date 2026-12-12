@@ -1,0 +1,4 @@
+# Quarto Pandoc template partials are validated by the native Quarto lanes.
+# They are not standalone inputs to the native Typst source formatter.
+/engines/quarto/_extensions/unimelb/typst-show.typ
+/engines/quarto/_extensions/unimelb/typst-template.typ
