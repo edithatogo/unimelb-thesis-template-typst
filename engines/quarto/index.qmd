@@ -1,0 +1,6 @@
+# Preface {.unnumbered}
+
+This synthetic starter demonstrates the thesis structure. Set title, author,
+date and academic metadata in `_quarto.yml`, the single metadata source for
+the book. Rendering does not establish institutional approval, publication
+rights or accessibility conformance.

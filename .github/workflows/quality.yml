@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         profile: [default, draft, screen, print]
-    uses: edithatogo/repository-standards/.github/workflows/typst-ci.yml@f37a6c6a9764766ac25d2c65c7ec71f3a7a9fd87 # main
+    uses: edithatogo/repository-standards/.github/workflows/typst-ci.yml@61bb1a8d74bf58400111444bc1eb70162d83ee24 # reviewed shared formatter update
     with:
       root-file: thesis.typ
       output-file: build/thesis-${{ matrix.profile }}.pdf
@@ -64,7 +64,7 @@ jobs:
           "$RUNNER_TEMP/actionlint" 2>&1 | tee build/actionlint.log
       - name: Retain lint evidence
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: workflow-lint
           path: build/actionlint.log
@@ -87,8 +87,8 @@ jobs:
           submodules: true
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.15.1"
-      - uses: typst-community/setup-typst@63ac138db421d586de61f7f5ac3bcef6a2e6c78c # v5.1.0
+          python-version: "3.15.2"
+      - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
         with:
           typst-version: "0.15.1"
       - name: Install pinned validation tooling
@@ -123,7 +123,7 @@ jobs:
           PY
       - name: Retain verification evidence
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: template-verification
           path: |
@@ -172,7 +172,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.15.1"
+          python-version: "3.15.2"
       - name: Exercise the bounded extended corpus
         run: |
           mkdir -p build
@@ -180,7 +180,7 @@ jobs:
             --report build/property-tests-scheduled.json 2>&1 | tee build/property-tests-scheduled.log
       - name: Retain replay evidence
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: extended-property-evidence
           path: |

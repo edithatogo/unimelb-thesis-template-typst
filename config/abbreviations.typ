@@ -143,9 +143,15 @@
 // Search abbreviations by pattern
 #let search-abbreviations(pattern, field: "key") = {
   abbreviations.filter(entry => {
-    let value = if field == "key" { entry.key } else if field == "short" {
+    let value = if field == "key" {
+      entry.key
+    } else if field == "short" {
       entry.short
-    } else if field == "long" { entry.long } else { "" }
+    } else if field == "long" {
+      entry.long
+    } else {
+      ""
+    }
     value.contains(pattern)
   })
 }
@@ -153,9 +159,15 @@
 // Get all abbreviations sorted by field
 #let get-sorted-abbreviations(sort-by: "key", reverse: false) = {
   let sorted = abbreviations.sorted(key: e => {
-    if sort-by == "key" { e.key } else if sort-by == "short" {
+    if sort-by == "key" {
+      e.key
+    } else if sort-by == "short" {
       e.short
-    } else if sort-by == "long" { e.long } else { e.key }
+    } else if sort-by == "long" {
+      e.long
+    } else {
+      e.key
+    }
   })
   if reverse {
     sorted.rev()
@@ -562,7 +574,9 @@
 
 // Interactive abbreviation builder
 #let build-abbrev-interactive(key, short: none, long: none) = {
-  let short-form = if short != none { short } else {
+  let short-form = if short != none {
+    short
+  } else {
     // Auto-generate abbreviation from key
     let words = key.split(" ")
     if words.len() == 1 {
@@ -572,7 +586,9 @@
     }
   }
 
-  let definition = if long != none { long } else {
+  let definition = if long != none {
+    long
+  } else {
     // Prompt for definition
     "Definition needed for: " + key
   }

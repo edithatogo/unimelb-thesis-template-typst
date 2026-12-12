@@ -21,7 +21,9 @@
   bibliography_path: resource,
   metadata_overrides: if kind == "override" {
     (bibliography_path: path("resolved.bib"))
-  } else { (:) },
+  } else {
+    (:)
+  },
 )
 
 = COR03 NATIVE RESOURCE CHAPTER

@@ -1,0 +1,48 @@
+project:
+  type: book
+  output-dir: _book
+book:
+  title: "A Modernised Thesis Template"
+  author: "Synthetic Student"
+  date: "2026-12-12"
+  output-file: thesis
+  chapters:
+    - index.qmd
+    - preamble/Abstract.qmd
+    - preamble/Declaration.qmd
+    - preamble/Preface.qmd
+    - preamble/Acknowledgements.qmd
+    - preamble/Glossary.qmd
+    - preamble/Abbreviations.qmd
+    - preamble/Constants.qmd
+    - preamble/Symbols.qmd
+    - chapters/Chapter1.qmd
+  appendices:
+    - appendices/AppendixA.qmd
+bibliography: bibliography.bib
+thesis:
+  degree: "Doctor of Philosophy"
+  university: "The University of Melbourne"
+  department: "Synthetic Department"
+  school: "Synthetic School"
+  supervisors: "Prof. A. Supervisor; Dr. B. Co-supervisor"
+execute:
+  enabled: false
+format:
+  unimelb-typst:
+    toc: true
+    lof: true
+    lot: true
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: report
+    pdf-engine: lualatex
+    latex-auto-install: false
+    papersize: a4
+    fontsize: 11pt
+    geometry: [left=3.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]
+    template-partials: [../templates/before-body.tex]
+    toc: true
+    lof: true
+    lot: true
