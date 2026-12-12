@@ -1,3 +1,13 @@
-# Conductor tracks
+# Thesis development context
 
-- [UMTHESIS v1 shared contract and document qualification](tracks/umthesis_v1_20261115/index.md) — in progress; canonical programme [#13](https://github.com/edithatogo/unimelb-thesis-template-typst/issues/13).
+- [Product Definition](product.md)
+- [Product Guidelines](product-guidelines.md)
+- [Tech Stack](tech-stack.md)
+- [Workflow](workflow.md)
+- [Code Style Guide](code_styleguides/thesis.md)
+- [Tracks Registry](tracks.md)
+- [Tracks Directory](tracks/)
+
+The existing [UMTHESIS v1 programme](tracks/umthesis_v1_20261115/index.md)
+remains in progress. Repository consolidation does not complete its institutional,
+accessibility, rights or operational qualification.

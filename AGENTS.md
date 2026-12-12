@@ -3,6 +3,26 @@
 This is a solo-maintainer Typst thesis template. These instructions apply to the
 whole repository. Keep changes focused and preserve existing thesis interfaces.
 
+## Agent workflow and ownership
+
+Read [Conductor context](conductor/index.md), its track registry and the relevant
+active track before substantial work. The installed upstream extension is pinned
+in `.repo-tools/conductor`; initialize it with `git submodule update --init`.
+Preserve the existing UMTHESIS track and record accepted outcomes, exact source
+identities and receiving checks. Do not create duplicate plans for the same work.
+
+The sole maintainer authorizes outcomes; agents carry out authorized reversible
+implementation, tests and reconciliation without repeated approval requests.
+Delegate independent work with explicit path ownership and isolated worktrees.
+Refresh current heads before publishing and use expected-head leases. Keep
+mandatory human approvals at zero, with independent agent review for material
+changes where useful. Do not invent completion evidence or weaken a failed gate.
+
+The consolidation track owns donor import and retirement sequencing. Source PRs
+must be reconciled before imports; preserve per-engine license/provenance.
+Donor-only offline drafts may be superseded under the owner's recorded approval,
+while this receiver's PR #9 and its real qualification gates remain open.
+
 ## Scope and sources
 
 - `thesis.typ` and `sample-chapter.typ` are the primary build inputs.

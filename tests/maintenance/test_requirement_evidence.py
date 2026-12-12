@@ -138,6 +138,68 @@ class RequirementEvidenceTests(unittest.TestCase):
         self.reject("unsupported-source-entry", lambda: evidence.source_snapshot(
             self.source, git(self.source, "rev-parse", "HEAD"), git(self.source, "rev-parse", "HEAD^{tree}"), self.parent / "probe"))
 
+    def installed_conductor_fixture(self, *, approved=True):
+        module = self.source / (".repo-tools/conductor" if approved else "unexpected-module")
+        module.mkdir(parents=True)
+        git(module, "init", "-q")
+        (module / "GEMINI.md").write_text("Synthetic pinned command context\n")
+        git(module, "add", "GEMINI.md")
+        git(module, "-c", "user.name=Synthetic Fixture", "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false", "commit", "-q", "-m", "Synthetic module")
+        commit = git(module, "rev-parse", "HEAD")
+        relative = module.relative_to(self.source).as_posix()
+        write_json(self.source / "tooling/conductor-lock.json", {
+            "path": relative, "commit": commit,
+            "repository": "https://github.com/gemini-cli-extensions/conductor"})
+        git(self.source, "add", "tooling/conductor-lock.json")
+        git(self.source, "update-index", "--add", "--cacheinfo", "160000," + commit + "," + relative)
+        git(self.source, "-c", "user.name=Synthetic Fixture", "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false", "commit", "-q", "-m", "Synthetic pinned module")
+        return module
+
+    def conductor_snapshot(self):
+        return evidence.source_snapshot(self.source, git(self.source, "rev-parse", "HEAD"),
+                                        git(self.source, "rev-parse", "HEAD^{tree}"), self.parent / "probe")
+
+    def test_pinned_conductor_bytes_are_in_the_unchanged_regular_file_schema(self):
+        module = self.installed_conductor_fixture()
+        source = self.conductor_snapshot()
+        row = next(row for row in source["files"] if row["path"] == ".repo-tools/conductor/GEMINI.md")
+        self.assertEqual(row["sha256"], evidence.digest(module / "GEMINI.md"))
+        self.assertEqual(row["git_blob"], git(module, "rev-parse", "HEAD:GEMINI.md"))
+        self.assertEqual(row["mode"], "100644")
+        self.assertEqual(source["inventory_sha256"], evidence.json_digest(source["files"]))
+        evidence.schema_check(evidence.load_profile()["sidecar.schema"]["properties"]["source"], source)
+
+    def test_arbitrary_submodule_is_still_unsupported(self):
+        self.installed_conductor_fixture(approved=False)
+        self.reject("unsupported-source-entry", self.conductor_snapshot)
+
+    def test_uninitialized_conductor_cannot_be_a_clean_receipt(self):
+        module = self.installed_conductor_fixture()
+        shutil.rmtree(module)
+        module.mkdir()
+        self.reject("submodule-identity", self.conductor_snapshot)
+
+    def test_changed_or_untracked_conductor_content_is_rejected(self):
+        module = self.installed_conductor_fixture()
+        (module / "untracked.txt").write_text("Unexpected module input")
+        self.reject("dirty-source", self.conductor_snapshot)
+        (module / "untracked.txt").unlink()
+        (module / "GEMINI.md").write_text("Changed module context")
+        self.reject("dirty-source", self.conductor_snapshot)
+
+    def test_conductor_gitlink_must_match_committed_lock(self):
+        self.installed_conductor_fixture()
+        lock = self.source / "tooling/conductor-lock.json"
+        data = evidence.read_json(lock)
+        data["commit"] = "0" * 40
+        write_json(lock, data)
+        git(self.source, "add", "tooling/conductor-lock.json")
+        git(self.source, "-c", "user.name=Synthetic Fixture", "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false", "commit", "-q", "-m", "Synthetic lock drift")
+        self.reject("submodule-identity", self.conductor_snapshot)
+
     def test_native_revision_and_clean_flag_are_required(self):
         for field, value in (("source_revision", "f" * 40), ("source_dirty", True), ("source_dirty", 0)):
             with self.subTest(field=field, value=value):
