@@ -1,0 +1,24 @@
+# Specification
+
+Consolidate the separately maintained LaTeX and Quarto thesis implementations
+into the existing Typst receiver, preserving capabilities, attribution, license
+boundaries, Git provenance, releases and active work. Keep the existing canonical
+UMTHESIS schema and native Typst package stable. Provide one clear development
+workflow for the sole maintainer and agents, using an installed pinned Conductor.
+
+The user authorized implementation and private archival of donors after verified
+receipt. The user also authorized superseding donor-only offline rollout drafts
+after their unfinished requirements are transferred here. Substantive donor PRs
+must be repaired/reconciled and merged before their code is imported. Never label
+this approved supersession as a successful offline scan or completed rollout.
+
+Acceptance requires exact donor heads, preserved license notices and source
+inventory, independent receiver builds for imported engines, existing required
+checks, functional Conductor context and a recorded dependency assessment. New
+rendered capabilities need observed output checks. Experimental output stays
+experimental. Root coordination handles visibility/archive only after receiving
+main-branch evidence; this track does not authorize deleting repositories.
+
+Rollback is to stop retirement and revert the receiver migration PR. Donor
+histories and releases remain recoverable in archived private repositories.
+Do not rewrite their branches or publish their private content as a fallback.
