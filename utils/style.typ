@@ -11,7 +11,7 @@
 #import "@preview/unify:0.7.0": unit
 #import "@preview/theorion:0.4.0": *
 #import "@preview/fletcher:0.5.1" as fletcher: diagram, edge, node
-#import "@preview/lovelace:0.3.0": *
+#import "@preview/lovelace:0.3.1": *
 #import "@preview/numbly:0.1.0": numbly
 #import "@preview/zebraw:0.4.0": zebraw
 #import "@preview/equate:0.2.1": *
