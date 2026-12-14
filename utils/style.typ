@@ -17,7 +17,7 @@
 #import "@preview/equate:0.2.1": *
 #import "@preview/showybox:2.0.1": showybox
 #import "@preview/codetastic:0.2.2": qrcode
-#import "@preview/glossarium:0.5.1": gls, glspl, make-glossary, print-glossary
+#import "@preview/glossarium:0.5.10": gls, glspl, make-glossary, print-glossary
 
 #let make-thesis-style(font_theme: "unimelb", profile: "default") = {
   let fonts = font-theme(name: font_theme)
