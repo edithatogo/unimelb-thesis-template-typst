@@ -232,7 +232,9 @@
           style: "italic",
         )[Screen View])
       }
-    } else { none },
+    } else {
+      none
+    },
   )
 
   set text(..text-rendering)
@@ -377,7 +379,9 @@
           style: "italic",
         )[Screen View])
       }
-    } else { none },
+    } else {
+      none
+    },
   )
 
   // Retain the native heading, its counter and its navigation destination.

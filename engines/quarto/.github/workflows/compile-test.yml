@@ -1,0 +1,38 @@
+name: LaTeX Compilation Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile_latex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Audit runner network activity
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Render and inspect both LaTeX books in qualified TeX Live
+        uses: xu-cheng/texlive-action@22c04326a5d855880f9d39bb955138bf11c6df80 # v3
+        with:
+          docker_image: ghcr.io/xu-cheng/texlive-debian:latest@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
+          run: |
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -qq
+            apt-get install --yes --no-install-recommends curl python3 qpdf poppler-utils librsvg2-bin
+            mkdir -p build/quarto-runtime
+            curl --fail --location --output build/quarto.tar.gz https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-amd64.tar.gz
+            echo '9d037baa3b38ffac7217edca1d2e53760b0fab4d5749220740a32056e03a1530  build/quarto.tar.gz' | sha256sum --check
+            tar -xzf build/quarto.tar.gz --strip-components=1 -C build/quarto-runtime
+            export PATH="$PWD/build/quarto-runtime/bin:$PATH"
+            python3 scripts/verify.py --format pdf

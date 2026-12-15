@@ -1,0 +1,12 @@
+title: University of Melbourne thesis starter
+author: Thesis template contributors
+version: 0.2.0
+quarto-required: ">=1.11.9"
+contributes:
+  formats:
+    typst:
+      papersize: a4
+      fontsize: 11pt
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ

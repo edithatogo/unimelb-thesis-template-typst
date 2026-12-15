@@ -37,10 +37,14 @@
   for section in sections {
     let sec-title = if type(section) == dictionary {
       section.at("title", default: "")
-    } else { section.at(0, default: "") }
+    } else {
+      section.at(0, default: "")
+    }
     let sec-content = if type(section) == dictionary {
       section.at("content", default: [])
-    } else { section.at(1, default: []) }
+    } else {
+      section.at(1, default: [])
+    }
     heading(level: 2, sec-title)
     v(0.5em)
     sec-content

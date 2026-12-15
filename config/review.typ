@@ -66,10 +66,14 @@
     .map(((index, row)) => {
       let role = if type(row) == dictionary {
         row.at("role", default: "")
-      } else { row.at(1, default: "") }
+      } else {
+        row.at(1, default: "")
+      }
       let percentage = if type(row) == dictionary {
         row.at("percentage", default: "")
-      } else { row.at(2, default: "") }
+      } else {
+        row.at(2, default: "")
+      }
       (
         name: "Contributor " + str(index + 1),
         role: role,

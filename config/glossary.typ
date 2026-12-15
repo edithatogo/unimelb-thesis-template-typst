@@ -78,7 +78,9 @@
   let loc = here()
   let pattern = loc.page-numbering()
   let page-number = counter(page).get().first()
-  let page-label = if pattern == none or pattern == "1" { page-number } else {
+  let page-label = if pattern == none or pattern == "1" {
+    page-number
+  } else {
     numbering(pattern, page-number)
   }
   _term-page-references.update(references => {
@@ -243,12 +245,16 @@
     let first-use = expand and term not in used
     if first-use { _glossary-used.update(used => used + ((term): true)) }
     if track-pages { record-glossary-page(term) }
-    let displayed = if first-use { [#entry.term (#entry.definition)] } else {
+    let displayed = if first-use {
+      [#entry.term (#entry.definition)]
+    } else {
       [#entry.term]
     }
     if link {
       native-glossary-link(label("glossary-" + term), displayed)
-    } else { displayed }
+    } else {
+      displayed
+    }
   }
 }
 
@@ -259,11 +265,17 @@
 // Search glossary by pattern
 #let search-glossary(pattern, field: "term") = {
   glossary-entries.filter(entry => {
-    let value = if field == "term" { entry.term } else if (
+    let value = if field == "term" {
+      entry.term
+    } else if (
       field == "definition"
-    ) { entry.definition } else if field == "category" {
+    ) {
+      entry.definition
+    } else if field == "category" {
       entry.at("category", default: "")
-    } else { "" }
+    } else {
+      ""
+    }
     value.contains(pattern)
   })
 }
@@ -287,9 +299,13 @@
 // Get sorted glossary entries
 #let get-sorted-glossary(sort-by: "term", reverse: false) = {
   let sorted = glossary-entries.sorted(key: e => {
-    if sort-by == "term" { e.term } else if sort-by == "category" {
+    if sort-by == "term" {
+      e.term
+    } else if sort-by == "category" {
       e.at("category", default: "ZZZ")
-    } else { e.term }
+    } else {
+      e.term
+    }
   })
   if reverse {
     sorted.rev()

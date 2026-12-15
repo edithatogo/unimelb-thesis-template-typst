@@ -1,6 +1,6 @@
 # Repository instructions
 
-This is a solo-maintainer Typst thesis template. These instructions apply to the
+This is a solo-maintainer thesis workspace with a Typst library and LaTeX/Quarto engines. These instructions apply to the
 whole repository. Keep changes focused and preserve existing thesis interfaces.
 
 ## Agent workflow and ownership
@@ -29,6 +29,10 @@ while this receiver's PR #9 and its real qualification gates remain open.
 - `lib.typ`, `utils/`, `layouts/`, `pages/` and front/end matter define the template.
 - `scripts/` contains maintenance and validation tools; `tests/` tests those tools.
 - `typst.toml` records the package and Typst version.
+- `engines/latex` and `engines/quarto` contain imported maintained engines; their
+  own instructions and licenses apply. Run their commands from each engine root.
+- `provenance/thesis-consolidation` preserves original source and release identity.
+  Keep original donor hashes; document intentional later changes as adaptations.
 - Read the issue, current main, open PRs and relevant instructions before editing.
   Preserve other contributors' work and reconcile overlapping ownership.
 - Keep examples and tests synthetic. Never commit private theses, research data,
@@ -42,7 +46,10 @@ PDF validation. The existing Typst CI checks formatting and all four thesis
 profiles. See [CONTRIBUTING.md](CONTRIBUTING.md) for tools.
 
 Use `make verify-python` or `make verify-typst` for focused development;
-complete `make verify` before declaring the change verified. Inspect affected PDF
+complete `make verify` before declaring the Typst change verified. For engine
+changes, also run the relevant native lane in `.github/workflows/thesis-engines.yml`.
+Run `python scripts/verify_thesis_imports.py` to detect missing or unexplained
+source drift. Inspect affected PDF
 pages when layout changes. Report exact commands, commit and hosted run links.
 If a runtime or service is unavailable, state what was not executed.
 

@@ -1,0 +1,157 @@
+name: Consolidated thesis engines
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: thesis-engines-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  latex:
+    name: LaTeX engine and preserved capabilities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - name: Check out the existing pinned canonical contract
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/unimelb-thesis-template-typst
+          ref: 861a644f8d1e8ede866b213d32f70fdefde5bbe4
+          path: engines/latex/build/contract-upstream
+          persist-credentials: false
+      - name: Verify native LaTeX, science, contract and final-byte provenance
+        uses: xu-cheng/texlive-action@22c04326a5d855880f9d39bb955138bf11c6df80 # v3
+        with:
+          docker_image: ghcr.io/xu-cheng/texlive-debian:latest@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
+          run: |
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -qq
+            apt-get install --yes --no-install-recommends git make python3 python3-venv qpdf poppler-utils
+            python3 scripts/verify_thesis_imports.py
+            # The container changes UID; trust only this exact checkout for this process tree.
+            export GIT_CONFIG_COUNT=1
+            export GIT_CONFIG_KEY_0=safe.directory
+            export GIT_CONFIG_VALUE_0="$PWD"
+            cd engines/latex
+            python3 -m venv build/engine-venv
+            build/engine-venv/bin/python -m pip install --disable-pip-version-check --no-input -r ../../requirements-dev.txt
+            export PATH="$PWD/build/engine-venv/bin:$PATH"
+            make coverage PYTHON=python
+            make replay PYTHON=python
+            python -m scripts.verify_science
+            python -m scripts.contract_consumer --upstream build/contract-upstream
+            python -m scripts.provenance_manifest
+            python -m scripts.tagging_inventory > build/a11y-readiness.json
+            python -m scripts.rights_projection examples/public-rights-synthetic.json > build/rights-preflight.json
+      - name: Make generated engine evidence readable
+        if: always()
+        run: |
+          if [ -d engines/latex/build ]; then
+            sudo chown -R "$(id -u):$(id -g)" engines/latex/build
+            chmod -R u+rX engines/latex/build
+          fi
+      - name: Retain current LaTeX engine evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: consolidated-latex-evidence
+          path: |
+            engines/latex/build/coverage/coverage.xml
+            engines/latex/build/verification/
+            engines/latex/build/replay/
+            engines/latex/build/contract/latex-native-report.json
+            engines/latex/build/a11y-readiness.json
+            engines/latex/build/rights-preflight.json
+          if-no-files-found: error
+          retention-days: 14
+
+  quarto-typst-html:
+    name: Quarto Typst and HTML books
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
+        with:
+          version: "1.11.9"
+      - name: Install PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends qpdf poppler-utils
+      - name: Verify fresh root and example books
+        working-directory: engines/quarto
+        run: |
+          mkdir -p build
+          python scripts/verify.py --format unimelb-typst | tee build/typst-receipt.json
+          python scripts/verify.py --format html | tee build/html-receipt.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: consolidated-quarto-typst-html
+          path: engines/quarto/build/*-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  quarto-latex:
+    name: Quarto LuaLaTeX books
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Render fresh root and example LaTeX books
+        uses: xu-cheng/texlive-action@22c04326a5d855880f9d39bb955138bf11c6df80 # v3
+        with:
+          docker_image: ghcr.io/xu-cheng/texlive-debian:latest@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
+          run: |
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update -qq
+            apt-get install --yes --no-install-recommends curl python3 qpdf poppler-utils librsvg2-bin
+            cd engines/quarto
+            mkdir -p build/quarto-runtime
+            curl --fail --location --output build/quarto.tar.gz https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-amd64.tar.gz
+            echo '9d037baa3b38ffac7217edca1d2e53760b0fab4d5749220740a32056e03a1530  build/quarto.tar.gz' | sha256sum --check
+            tar -xzf build/quarto.tar.gz --strip-components=1 -C build/quarto-runtime
+            export PATH="$PWD/build/quarto-runtime/bin:$PATH"
+            python3 scripts/verify.py --format pdf > build/latex-receipt.json
+      - name: Make current Quarto receipt readable
+        if: always()
+        run: |
+          if [ -f engines/quarto/build/latex-receipt.json ]; then
+            sudo chown "$(id -u):$(id -g)" engines/quarto/build/latex-receipt.json
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: consolidated-quarto-latex
+          path: engines/quarto/build/latex-receipt.json
+          if-no-files-found: error
+          retention-days: 14

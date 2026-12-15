@@ -1,0 +1,4 @@
+# Declaration {.unnumbered}
+
+This is synthetic demonstration text. Replace it with the declaration appropriate
+to your course and confirmed contributions before any actual submission.

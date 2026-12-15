@@ -72,6 +72,26 @@
           {
             "context": "Python validation coverage",
             "integration_id": 15368
+          },
+          {
+            "context": "LaTeX engine and preserved capabilities",
+            "integration_id": 15368
+          },
+          {
+            "context": "Quarto Typst and HTML books",
+            "integration_id": 15368
+          },
+          {
+            "context": "Quarto LuaLaTeX books",
+            "integration_id": 15368
+          },
+          {
+            "context": "CodeQL CI (actions)",
+            "integration_id": 15368
+          },
+          {
+            "context": "CodeQL CI (python)",
+            "integration_id": 15368
           }
         ]
       }

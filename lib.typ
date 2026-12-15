@@ -227,7 +227,9 @@
 
   let effective-university = if metadata.university != none {
     metadata.university
-  } else { labels.university_name }
+  } else {
+    labels.university_name
+  }
   let resolved-double = options.double_sided
 
   set document(

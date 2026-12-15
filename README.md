@@ -1,4 +1,11 @@
-# University of Melbourne Thesis Template
+# University of Melbourne Thesis Workspace
+
+This repository now maintains the Typst, LaTeX and Quarto thesis work together.
+Choose an [engine and its build instructions](engines/README.md); the existing
+Typst author starter remains small and separate from the workspace tooling.
+The imported LaTeX and Quarto trees retain their MIT licenses, while the existing
+Typst package remains Apache-2.0. [Migration provenance](engines/README.md#licenses-and-provenance)
+records the source commits, assets, unresolved work and validation limits.
 
 A Typst thesis library with a small author starter. The package identity remains
 `unimelb-thesis-template:0.2.1`; use the repository's pinned **Typst 0.15.1**.

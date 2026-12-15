@@ -1,0 +1,1024 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "receiver": "edithatogo/unimelb-thesis-template-typst",
+  "receiver_base": "b8c8f186fb47d5f4814470aa3f49d1a0e9fd6e09",
+  "import_policy": "All tracked source files copied byte-for-byte after original substantive PRs were merged; no source workflows are activated merely by nesting their files.",
+  "donors": [
+    {
+      "engine": "latex",
+      "repository": "edithatogo/unimelb-thesis-template-latex",
+      "branch": "main",
+      "source_head": "846566cac172774d8d5a0168e9ea9fb7120cb84c",
+      "source_tree": "87daa5b32299b317a5fd866e92b5a1e2bfa2d949",
+      "source_url": "https://github.com/edithatogo/unimelb-thesis-template-latex/tree/846566cac172774d8d5a0168e9ea9fb7120cb84c",
+      "destination": "engines/latex",
+      "license": "MIT",
+      "license_path": "engines/latex/LICENSE",
+      "files": [
+        {
+          "path": ".coveragerc",
+          "mode": "100644",
+          "git_blob": "d7f91b2b18733f272aea005327a1b8e43c4a309b",
+          "sha256": "76d04f545a4cfdc8cc427bb2fa9c18b7a730c4d51d0627b8abba15aa74f07fa3",
+          "bytes": 179
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "mode": "100644",
+          "git_blob": "c00a8a523d8017de95b3d37a13881e5d703c6ef9",
+          "sha256": "c835828e7b4e3343cfa4344b5a34684a3d3c6d6e8a7e66ad38dd0cc277592041",
+          "bytes": 988
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "mode": "100644",
+          "git_blob": "2f539d1e12fcd0b9904b1ac1517b2472dc293863",
+          "sha256": "3f7f6bde72d1dbd7080f4b3d353bfdd9fa835c65d6c2afc4622cd55b53a63dca",
+          "bytes": 727
+        },
+        {
+          "path": ".github/pull_request_template.md",
+          "mode": "100644",
+          "git_blob": "40a9a3bf5d15fac22c413f15cd8c99a08a02ea59",
+          "sha256": "920ef0b6396dc1f81ebb3a674a8fdaa2309478a6af23ecd1f2f21a1eb8e3ab77",
+          "bytes": 952
+        },
+        {
+          "path": ".github/rulesets/solo-maintainer-main.json",
+          "mode": "100644",
+          "git_blob": "f84f416ff4da96b1c48ab4eb757d2b6e828be4d5",
+          "sha256": "08cee1f695cb6440066771fe533c088b4eb6d6d93f3510e40eb6cd75102da796",
+          "bytes": 1699
+        },
+        {
+          "path": ".github/workflows/codeql.yml",
+          "mode": "100644",
+          "git_blob": "27a9c234edf8a073c5581424a0df234ce054bb1b",
+          "sha256": "af8e6f8a0a10a9978be0d3ae02b2b885f9aa23cf66519a908fdaf01f9700c9b6",
+          "bytes": 2078
+        },
+        {
+          "path": ".github/workflows/compile-test.yml",
+          "mode": "100644",
+          "git_blob": "3c7a7cd9af35a169111ddc38aef3a1e3ceda784c",
+          "sha256": "c26a0e0ef41853da27af6ea373384f13da3b4ca434b748d992ac581330f2a38f",
+          "bytes": 585
+        },
+        {
+          "path": ".github/workflows/coverage.yml",
+          "mode": "100644",
+          "git_blob": "c7ed3d8168895f742eea4e1a976f63249c74b7db",
+          "sha256": "3a70c43943df515121ac32149cdc260d4efa31e7ca0f75c1a638da2611c8a29b",
+          "bytes": 2472
+        },
+        {
+          "path": ".github/workflows/dependency-review.yml",
+          "mode": "100644",
+          "git_blob": "e2b0fc1be357efaad9e83be5510082fe96231dbe",
+          "sha256": "92eb1b66c4fb83d135178d45c2ab0b501a1fefb6ecb51331fa447b873dd39a18",
+          "bytes": 903
+        },
+        {
+          "path": ".github/workflows/privacy-secrets.yml",
+          "mode": "100644",
+          "git_blob": "da55476c047c71e2a0b58ea5137113559bec55dd",
+          "sha256": "63ba7df2df7f276b289c54a25570c24bba47832ef7b5ec2ca0af55da66644467",
+          "bytes": 1499
+        },
+        {
+          "path": ".github/workflows/provenance.yml",
+          "mode": "100644",
+          "git_blob": "b6a23108a63006c663536949df4814461fe53f2f",
+          "sha256": "e94298f52526795786061238f2ae03c9d21a9a2c4e410ebff4048f8d94991dec",
+          "bytes": 2062
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "mode": "100644",
+          "git_blob": "ac8e76a94e17fcbf38702c4dbc39c2048ab97459",
+          "sha256": "fd977c71085499eaaeae871953317d94d68985da25969f28948f42e5e1c4c6d2",
+          "bytes": 978
+        },
+        {
+          "path": ".github/workflows/rights-preflight.yml",
+          "mode": "100644",
+          "git_blob": "b72691f2befe5a6c36f4f1ffd1b8c5d4f6e59749",
+          "sha256": "01144ae8f2e76115ea886bbda5728274015fc519492eccb576868afe2069545b",
+          "bytes": 2076
+        },
+        {
+          "path": ".github/workflows/science-check.yml",
+          "mode": "100644",
+          "git_blob": "6e05d150c7e672164ead303cd734ed5134218263",
+          "sha256": "704e3ff115d0664d685d842d2bc64bdc00c76d9a6a4ad3f910bb3418b08582ae",
+          "bytes": 1688
+        },
+        {
+          "path": ".github/workflows/tagging-readiness.yml",
+          "mode": "100644",
+          "git_blob": "35f71e11eeab8fd17d1f065f3669b6add29a8e73",
+          "sha256": "ea20273ec0fafe3c241d0e53ed93ce1b69095f3b85474ce2485df4d3ea9fb550",
+          "bytes": 2134
+        },
+        {
+          "path": ".github/workflows/umthesis-adapter.yml",
+          "mode": "100644",
+          "git_blob": "05e7691aa98d2208a2126728f0ca480a15293866",
+          "sha256": "97b7cf06ce42c308af516f74bb7999f95c3b0fd389927d160829b8c83bc438e8",
+          "bytes": 2672
+        },
+        {
+          "path": ".github/workflows/verify-thesis.yml",
+          "mode": "100644",
+          "git_blob": "9eda757e192b7bcb8d2b3e4d23949d175766b0b1",
+          "sha256": "42094cdc7aaab1e7c63824bb66f09104ded6735714057321a5626685d4d4f28a",
+          "bytes": 2351
+        },
+        {
+          "path": ".github/workflows/workflow-lint.yml",
+          "mode": "100644",
+          "git_blob": "46b98da240608b02611bc7211c9cd090ab44e3d8",
+          "sha256": "3be5ca4bb6f631fe7b7a2313102a623f0f7ccd8b5cd93d9bf1381bf1241a6704",
+          "bytes": 1727
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "git_blob": "8115ae5f49f145dd653254761d2ad30429031254",
+          "sha256": "2e4b63f0e2e7ce84bf5a79a890f72c74d3a5bdc2b0351f9f61223d5fd414023f",
+          "bytes": 608
+        },
+        {
+          "path": ".latexindent.yaml",
+          "mode": "100644",
+          "git_blob": "b863d447679ea4bb7393aa716e07297c251cb0a9",
+          "sha256": "91b3cb7999a4498fd7483906a23fefb9d769e16b32091b28ec06aaddbc91b986",
+          "bytes": 375
+        },
+        {
+          "path": ".latexmkrc",
+          "mode": "100644",
+          "git_blob": "1d3f1c87f6bf027134582be4a65f92acce01643c",
+          "sha256": "fba579f2bc73fbeeff71884a618658cc1c10b5733dcb73b194af4595ec0b6b1e",
+          "bytes": 735
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "mode": "100644",
+          "git_blob": "c99b8480e8193a74df9f4240af419c59a39cc475",
+          "sha256": "5d6ddc3f93118b69b875c2f13877ef7b775a9916fa1896540a2190f458379a85",
+          "bytes": 225
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "git_blob": "9ffc133374080fa87a849db5fbc6178cbe486774",
+          "sha256": "f5e0253a6e508a8b8f6e4a6942f90da4293fac3eb2ee1262f89d54d4a9d31b38",
+          "bytes": 3947
+        },
+        {
+          "path": "CHANGELOG.md",
+          "mode": "100644",
+          "git_blob": "b1d121da665d5eb73efa9ea398c9b32ca1c53cd3",
+          "sha256": "9522c687ea0808b1b63e2e4248925a49e2c64d589eefaa14dca0e7f6b421e518",
+          "bytes": 1875
+        },
+        {
+          "path": "CITATION.cff",
+          "mode": "100644",
+          "git_blob": "f1381be729ff9c90881f01afdcde01861867a0b5",
+          "sha256": "ade6cf3f371c2ae68a7c0c289aa456a7708aaf20275175253d3c6fe0382188bc",
+          "bytes": 448
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "git_blob": "3cf87795923ff1f179a50ff9661d8f52851895d2",
+          "sha256": "74293c5c1086d10b7e61fafae91bc53465a6d99214dc68e578eb46f624255be3",
+          "bytes": 5113
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "git_blob": "79c0606e85b43ceea0c7ef1a7c32af7c4afaf6d5",
+          "sha256": "63dca9c63a7e128006425782b3abf9c373953c9fb250eb63961f3c188bef53b7",
+          "bytes": 1080
+        },
+        {
+          "path": "Makefile",
+          "mode": "100644",
+          "git_blob": "cbc6039ea0043d819d6779cb1b8127bd58e8dda7",
+          "sha256": "e859249b790323aaa91f1f8d7dff978d522fce4279b1b7f86ee04091964a46e8",
+          "bytes": 803
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "git_blob": "9e8e3956dc40186fa67d4ce0178a22938bb7d3c5",
+          "sha256": "92863863178c71e815512c5eee8d13d2ff4a82ce919f4f7bf354d77f88d4f8bc",
+          "bytes": 9888
+        },
+        {
+          "path": "SECURITY.md",
+          "mode": "100644",
+          "git_blob": "9eaccab3879b80c5844fdc90d5c90b4f57799c7d",
+          "sha256": "b20625cf1742e50c91f40cde033d8f2b6a5081193f3fa973408e5f75706a30c5",
+          "bytes": 2976
+        },
+        {
+          "path": "Thesis-example.pdf",
+          "mode": "100644",
+          "git_blob": "19de5541d5bbaec16bb65b2350df66eec8588c51",
+          "sha256": "689ec3924b22cce973e676ca8bb65243274bea66a76e9aec12eb88c734a754b3",
+          "bytes": 102542
+        },
+        {
+          "path": "docs/accessibility-readiness.md",
+          "mode": "100644",
+          "git_blob": "66867b36b6782a58406ffe9648b2bbce7e42e799",
+          "sha256": "dedc7ccab4cf1b69895fdfd1225f2b6cc8497b55ebcc89ff723da4b90ec3b15e",
+          "bytes": 2693
+        },
+        {
+          "path": "docs/evidence/issue-8-2026-11-15.md",
+          "mode": "100644",
+          "git_blob": "4d6896d9315da053153b188dea3d61440ce5af53",
+          "sha256": "9f9ded155a650719bf3769843e0b4fde4897bec5076962b1e2db7c20f78f017f",
+          "bytes": 18577
+        },
+        {
+          "path": "docs/evidence/issue-9-integration-2026-11-15.md",
+          "mode": "100644",
+          "git_blob": "e3c5eafcd846b2a7c696b167b5271d0b94ebc395",
+          "sha256": "6065e996d4b33d89b69e6ce7bae78acf6c5e8dbc72944025b6d48d6082f80646",
+          "bytes": 6309
+        },
+        {
+          "path": "docs/evidence/rendered-semantics-2026-11-15.md",
+          "mode": "100644",
+          "git_blob": "6180b61411477bd7c1c746ab6072445db29aa85a",
+          "sha256": "7435e299a4cb7567f7977610421366bafbad8b4ffa4c5fdc3d842a9c941536fe",
+          "bytes": 2883
+        },
+        {
+          "path": "docs/provenance.md",
+          "mode": "100644",
+          "git_blob": "3ef27ed1ba85dd6c6be616e5cb0f5a7505c3644f",
+          "sha256": "0e49bfbe3be95352b86a79ff1a3381376c9782be2d706d7707700e7620b8cf65",
+          "bytes": 3236
+        },
+        {
+          "path": "docs/quality-checks.md",
+          "mode": "100644",
+          "git_blob": "7694d6341e5c5e0ee26841b5784e10b817bd4d35",
+          "sha256": "7119c28dca508633df1331982bfca11f5440a623c6eac9a7ee76c93d061d273b",
+          "bytes": 10499
+        },
+        {
+          "path": "docs/rendered-semantics.md",
+          "mode": "100644",
+          "git_blob": "726a056babda9052dde63f4f0db781e376282b09",
+          "sha256": "27ccdda3030a233db76cabc469447825e23af130f71b41396241a20ae1929a3f",
+          "bytes": 3099
+        },
+        {
+          "path": "docs/repository-controls.md",
+          "mode": "100644",
+          "git_blob": "43ab6ddebc539e02c49fbf092adca28676b0b210",
+          "sha256": "551f5e695070a676b1400dfabd6514e36542fb8a6366ef50a830b7173992d348",
+          "bytes": 12507
+        },
+        {
+          "path": "docs/rights-preflight.md",
+          "mode": "100644",
+          "git_blob": "38549a038296c40e882eaa3e769f026484aedb3a",
+          "sha256": "d0ae5d018c9f781b8f3aa945cf68117cfc18c72cdec17db4a5a0ffeb53b09b0f",
+          "bytes": 2801
+        },
+        {
+          "path": "docs/scientific-authoring.md",
+          "mode": "100644",
+          "git_blob": "0e3ae4220889056e393f281d52acaf74528edc75",
+          "sha256": "4eed86f9f87b75af7ebec6a907a0a74c72da669b822fa501effeab46793a0226",
+          "bytes": 2642
+        },
+        {
+          "path": "docs/umthesis-contract-consumer.md",
+          "mode": "100644",
+          "git_blob": "e29b85fc2f72891d7a3af8db78c9b255f6daf61c",
+          "sha256": "8dfb8b076c3ec0f595f2ab6a91582ef7e4e198d6469a82d8f821e76489581e5a",
+          "bytes": 2794
+        },
+        {
+          "path": "docs/umthesis-contract.md",
+          "mode": "100644",
+          "git_blob": "b03f713e7a3fdf22481be1208d5c53bd3f5c8bbf",
+          "sha256": "4958f4717312fbaec0c6dc0f045eef526fb3d378da721a87e855cbba0e77082b",
+          "bytes": 3726
+        },
+        {
+          "path": "example/Appendices/AppendixA.tex",
+          "mode": "100644",
+          "git_blob": "d14f7b1893a1da6463ea11613559c102770bccf4",
+          "sha256": "b6ab8347671310bce14d0a8f1c6c60dfb486e6a1d13ba3fd69eb5455681de8ef",
+          "bytes": 3039
+        },
+        {
+          "path": "example/Bibliography.bib",
+          "mode": "100644",
+          "git_blob": "02322e4094f189b886d078ba287b9ccc3fe496a1",
+          "sha256": "585d87f2296c1b7b5077933e3741950426063ddf99ec7c305d4c9f6dddb3a321",
+          "bytes": 3531
+        },
+        {
+          "path": "example/Chapters/Chapter1.tex",
+          "mode": "100644",
+          "git_blob": "2c270a21811bb763bdd3852849b623d6fb8292a7",
+          "sha256": "49ccfdbe0846e7c96c6f0c7023cbc7167529bbb789c7e1adbb7859af03766c2f",
+          "bytes": 5709
+        },
+        {
+          "path": "example/Figures/unimelb_logo-eps-converted-to.pdf",
+          "mode": "100644",
+          "git_blob": "19051a7d93c6473034df6dbb90846af9a6f345bb",
+          "sha256": "fec00570697749051a0156296409611f88e2c5e13ffb2bf414a8874a88400004",
+          "bytes": 61832
+        },
+        {
+          "path": "example/Figures/unimelb_logo.eps",
+          "mode": "100644",
+          "git_blob": "f338a92e453f16bf010259fa7f464d47c808efc3",
+          "sha256": "fff8d00258fba44d6cb54428490302c5655f9b590e3862c0850e9e3fb94eaeb3",
+          "bytes": 1223158
+        },
+        {
+          "path": "example/Figures/unimelb_logo/logo-icon.svg",
+          "mode": "100644",
+          "git_blob": "b1d905a6415ec7dc5df55725e52f72bbf196193b",
+          "sha256": "ed44126368a587fa568d82796c6073f0fd8c1a7478b94483192ab25154c47c39",
+          "bytes": 56108
+        },
+        {
+          "path": "example/Figures/unimelb_logo/note.md",
+          "mode": "100644",
+          "git_blob": "d30d7e11278f8b11affbf7dcc6b5e42612a6654d",
+          "sha256": "284376f8fd0fe3287c519691bd8369ea4066f15d835a0f73bf4163f23f020cb5",
+          "bytes": 276
+        },
+        {
+          "path": "example/Preamble/Abstract.tex",
+          "mode": "100644",
+          "git_blob": "88e764f55f8ca785f3666f80e7e372af6e8a2ff8",
+          "sha256": "ccf8b33f882c5d8cf21d20a2f40eb68515400177bc56529a65b10ffd513a63e6",
+          "bytes": 293
+        },
+        {
+          "path": "example/Preamble/Acknowledgements.tex",
+          "mode": "100644",
+          "git_blob": "afc30ef594be3e81f8074911bd41787ed602e57e",
+          "sha256": "a0fddef6077fe646668530511ae16edb7bf41da268021dd8fb47dad614a51a0d",
+          "bytes": 208
+        },
+        {
+          "path": "example/Preamble/Declaration.tex",
+          "mode": "100644",
+          "git_blob": "79cc971008841e675c66a5440a2fe69ca37a48b0",
+          "sha256": "dd2c9ca3eb8b93b163d8ed84b8a98b698f8ca958631e3076f5e18ffb6d54180e",
+          "bytes": 970
+        },
+        {
+          "path": "example/Preamble/Glossary.tex",
+          "mode": "100644",
+          "git_blob": "dc61568fbc2da37840baabb447334fe600ed30d3",
+          "sha256": "8ee324575c0d1e2b072dde04636dd54c69df9fad5ab56d64f5b1ee32c7074c69",
+          "bytes": 237
+        },
+        {
+          "path": "example/Preamble/Preface.tex",
+          "mode": "100644",
+          "git_blob": "6c8fb9edd2974458852c6a6aada5f79716129fa6",
+          "sha256": "a7b530889f1d6493aa1a76de23ca71f67ca90b3c65210f1ffc9099c2ee66daba",
+          "bytes": 3194
+        },
+        {
+          "path": "example/Thesis-compiled.pdf",
+          "mode": "100644",
+          "git_blob": "19de5541d5bbaec16bb65b2350df66eec8588c51",
+          "sha256": "689ec3924b22cce973e676ca8bb65243274bea66a76e9aec12eb88c734a754b3",
+          "bytes": 102542
+        },
+        {
+          "path": "example/Thesis.pdf",
+          "mode": "100644",
+          "git_blob": "19de5541d5bbaec16bb65b2350df66eec8588c51",
+          "sha256": "689ec3924b22cce973e676ca8bb65243274bea66a76e9aec12eb88c734a754b3",
+          "bytes": 102542
+        },
+        {
+          "path": "example/Thesis.tex",
+          "mode": "100644",
+          "git_blob": "4b5e34019e72b4cd5f6536ea479bdbf1e802036b",
+          "sha256": "2688d6f1a68c8f7cc9ed0d92f2d3a98840043ff7c36bd5980e8d18fdc3d39d6a",
+          "bytes": 8174
+        },
+        {
+          "path": "examples/public-rights-synthetic.json",
+          "mode": "100644",
+          "git_blob": "47d6981ba2999e26804eff7452a1a9b3dc0fb7b4",
+          "sha256": "2a2bf4d7977cd3626219575e5deb86d319f794dcae4fd71ab236fb207cb0a365",
+          "bytes": 1513
+        },
+        {
+          "path": "examples/science-demo.tex",
+          "mode": "100644",
+          "git_blob": "52510d5add98b46753011907f20c71b0545bb7db",
+          "sha256": "22c26076af03f0dc1b4ce1fbc77cf85c60cb82daf2bc88be8b1ed95c107342e7",
+          "bytes": 1209
+        },
+        {
+          "path": "gemini.md",
+          "mode": "100644",
+          "git_blob": "2ee14ddbe466c19de7348e84812ff243b71d89fe",
+          "sha256": "4e16c8f3456016e06b59b95db9c10b262da0fcfccdfac1089df9682f3053cc18",
+          "bytes": 257
+        },
+        {
+          "path": "renovate.json",
+          "mode": "100644",
+          "git_blob": "cacd9d50b9753e9272f8d54a723b55218b15af10",
+          "sha256": "3d4075c5cf57abafcea9ffc4465ac8b6e20f466783e518aef196665d3509f511",
+          "bytes": 173
+        },
+        {
+          "path": "requirements-dev.txt",
+          "mode": "100644",
+          "git_blob": "c449953e6b75cf40c26d3dc76753f32e100c2a07",
+          "sha256": "0309ed18a2aefe281ff37249644af7956fee2f9faffec57231c5f6a90c34a726",
+          "bytes": 10208
+        },
+        {
+          "path": "scripts/check_codeql.py",
+          "mode": "100644",
+          "git_blob": "991638a9ee7a6badedbb0e6f8e963aed19c2d4d4",
+          "sha256": "816e7e565930121c80df47f81b255b2133c2f7c0bb88254b5e6b86fa72ed0a13",
+          "bytes": 5164
+        },
+        {
+          "path": "scripts/contract_consumer.py",
+          "mode": "100644",
+          "git_blob": "32084be1ce0ac7beca174885c87480cd1f3bd239",
+          "sha256": "cb3fa183b534a17ad416c7038784c707b164feaf9a3bea6c5997e368d81c080d",
+          "bytes": 17682
+        },
+        {
+          "path": "scripts/document_semantics.py",
+          "mode": "100644",
+          "git_blob": "623297aeed420c3ca6007b395471a5cf044373e3",
+          "sha256": "ec004fbeabee01fb01ab95fde7028dc647cb9f1e6e6f45fef3b1473f3924feab",
+          "bytes": 3417
+        },
+        {
+          "path": "scripts/provenance_manifest.py",
+          "mode": "100644",
+          "git_blob": "6be19254546d3dcc89be6c4d4a2e0c2d9e0f1dc0",
+          "sha256": "6bb5b70ea4d3d9fd3eb39cd22cdf857ab5e646b5a1e1a2259103f0d0899ea667",
+          "bytes": 9310
+        },
+        {
+          "path": "scripts/rights_projection.py",
+          "mode": "100644",
+          "git_blob": "f257dbb6dc59b91e5ad745b60ad5e496355c1fe6",
+          "sha256": "e210093cf13f166ccc7f0238ba9327a91915ccb7f643f995309ae2bbb98f74a1",
+          "bytes": 7965
+        },
+        {
+          "path": "scripts/tagging_inventory.py",
+          "mode": "100644",
+          "git_blob": "dda0fa59108004ad53bb8e4c7d200cbcaf9f7b5c",
+          "sha256": "debf6e94194a8e5a6232a108ae618cdd37830f157ddba7200ce4d79d673d6540",
+          "bytes": 4895
+        },
+        {
+          "path": "scripts/umthesis_contract_consumer.py",
+          "mode": "100644",
+          "git_blob": "acc830da93de4fba9aaa0705b3c57beb439c6ad8",
+          "sha256": "3690c8af059662ba5e9a94256ab4be96548128d11d18b3aa176f3923f598e04c",
+          "bytes": 12407
+        },
+        {
+          "path": "scripts/verify.py",
+          "mode": "100644",
+          "git_blob": "4475e51eb6592f3c49e37077412603986e7dd651",
+          "sha256": "92d1cdc2aa3e8a2bdc720fa25ef8322187fbcc76bad405a454555a3727fa83bb",
+          "bytes": 15645
+        },
+        {
+          "path": "scripts/verify_science.py",
+          "mode": "100644",
+          "git_blob": "6ae5f86a388f7240a6dbf3aa9d1cf40f18cb790f",
+          "sha256": "6498efbd62760c20b01189025e6486c03397c50f5433a393e8fcd211601b7459",
+          "bytes": 3031
+        },
+        {
+          "path": "template/Thesis.cls",
+          "mode": "100644",
+          "git_blob": "d5e70c9f6c90dff3b65ace6f04763501580ee834",
+          "sha256": "40088bbe153fa535841541f64265c112d06c7315e436da6b58160c541f9d49fa",
+          "bytes": 16344
+        },
+        {
+          "path": "template/lstpatch.sty",
+          "mode": "100644",
+          "git_blob": "5ab92dd3e79d60f4a958aa126fbbb5c06a49d745",
+          "sha256": "e64b664395339be26fa87c230e0d216e1708c682f957f2ae4597df76ceb67398",
+          "bytes": 13431
+        },
+        {
+          "path": "template/thesis-science.sty",
+          "mode": "100644",
+          "git_blob": "10e6fdeb373133a1d099b9f38375363175cf348d",
+          "sha256": "f1f988eb384416a8a8b0839f408005a8ff67e4bbf1f127c93da66cb0b22f9884",
+          "bytes": 1247
+        },
+        {
+          "path": "template/vector.sty",
+          "mode": "100644",
+          "git_blob": "bf91ce950d8770a1ce6f49ac88609718b89000f0",
+          "sha256": "44bd16a8878d83e89e2d28cf958d65398f2c9e38aac7d685b4bd4c479843182f",
+          "bytes": 2117
+        },
+        {
+          "path": "tests/test_codeql.py",
+          "mode": "100644",
+          "git_blob": "605016f432983d1cc1f496494cc82773faf1d9fc",
+          "sha256": "50a40d174609d940833f3e520f4427991413651f8ff03fbe3366b1c8d46be5d2",
+          "bytes": 8138
+        },
+        {
+          "path": "tests/test_contract_consumer.py",
+          "mode": "100644",
+          "git_blob": "48f34dd742819906f15c0bc4491eac1dfa66bf38",
+          "sha256": "0d855d38580d1ed53cb54a69c4444ffdaf32c5d29b2aa6e7027d643f3fe11347",
+          "bytes": 22684
+        },
+        {
+          "path": "tests/test_document_semantics.py",
+          "mode": "100644",
+          "git_blob": "7563af331ca44fff9a49c8e8fa11d8f2d9a7b03e",
+          "sha256": "819cab8b2b38a177bd97314f2b4492587330637d621b03d0f5b94b710043c6ba",
+          "bytes": 5178
+        },
+        {
+          "path": "tests/test_provenance_manifest.py",
+          "mode": "100644",
+          "git_blob": "7a509bf052b711cafc60e0ceb71b75088ea024bc",
+          "sha256": "7f7274ed7551f9795509f128b1e8e09821c829da1cc1dd638f813fffb5ecf8b9",
+          "bytes": 7226
+        },
+        {
+          "path": "tests/test_provenance_safety.py",
+          "mode": "100644",
+          "git_blob": "9709f5e2f14af1f6c245eade781a666c26da8338",
+          "sha256": "d7a9f27a6372c6c0ca6ee7a0b5fc289d4614967bf984da9bb59ece1761c9e039",
+          "bytes": 3758
+        },
+        {
+          "path": "tests/test_rights_projection.py",
+          "mode": "100644",
+          "git_blob": "fb0c72f713dcabb18ddf4d304d21848dc1f8eaf3",
+          "sha256": "d09210bfda14c3aeac6847154ca8a5bd8faf8f74cbbf82746309c5a1746487c6",
+          "bytes": 8558
+        },
+        {
+          "path": "tests/test_science.py",
+          "mode": "100644",
+          "git_blob": "549bd324f31faa284e7e361b2ef6ed9f25984347",
+          "sha256": "026cb6077a36402755adc805594194500c4cda11bf025410874a5c59caefa13c",
+          "bytes": 3769
+        },
+        {
+          "path": "tests/test_tagging_inventory.py",
+          "mode": "100644",
+          "git_blob": "d9fcea9b2b4513e751ebaae9840d8c91d2e31833",
+          "sha256": "715efa35875eb4788b6e66f91446a986a40f5888a161656069bc1a6012575148",
+          "bytes": 4208
+        },
+        {
+          "path": "tests/test_umthesis_contract_consumer.py",
+          "mode": "100644",
+          "git_blob": "25d01a6b289228f27ec8af6e675aa5959444e86d",
+          "sha256": "f817ff45ac0bb0643d6f14415f2ee914d7d8724069ce9f92310cde219c3fea69",
+          "bytes": 14221
+        },
+        {
+          "path": "tests/test_verify.py",
+          "mode": "100644",
+          "git_blob": "206031627ae98c7644db0dcda7afa88b6c78969c",
+          "sha256": "d03c84fd4576d6dd2b41d35aa7dd3367b15e9462954ee055a6984bada5e52be6",
+          "bytes": 22408
+        },
+        {
+          "path": "todo.md",
+          "mode": "100644",
+          "git_blob": "1d59227a877ef6752ab3210b370587ef57e87a1f",
+          "sha256": "1f0acaa933503f3007c27b119083398dc95d07bc2dae81c9125d709dbb02afb9",
+          "bytes": 743
+        }
+      ],
+      "source_checks": "Source PR checks passed; receiving-main execution recorded separately."
+    },
+    {
+      "engine": "quarto",
+      "repository": "edithatogo/unimelb-thesis-template-quarto",
+      "branch": "main",
+      "source_head": "ba1bbc0d3122ec3897f96228c5dc1cf004dde2cb",
+      "source_tree": "84744f495a7e734646f36d31ba0d1a46aa07caf9",
+      "source_url": "https://github.com/edithatogo/unimelb-thesis-template-quarto/tree/ba1bbc0d3122ec3897f96228c5dc1cf004dde2cb",
+      "destination": "engines/quarto",
+      "license": "MIT",
+      "license_path": "engines/quarto/LICENSE",
+      "files": [
+        {
+          "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "mode": "100644",
+          "git_blob": "ece2b200770f65a732dda6495963cfc4c02a69c7",
+          "sha256": "20ceecd97f110b1db4174f68b2e03f3092c137cbba3eb92b2792f48051183c56",
+          "bytes": 964
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "mode": "100644",
+          "git_blob": "7b969490471ca271b14d0ac0a76dd5f362ca0485",
+          "sha256": "2e4bda21c159e73403cc1e5b27deb1286c0976b6952aef2f6848c818280afdc6",
+          "bytes": 800
+        },
+        {
+          "path": ".github/pull_request_template.md",
+          "mode": "100644",
+          "git_blob": "37498b5140598b6315af8d2029ae1c562f1ea80b",
+          "sha256": "3e5d844457094c41a9944d560828eabe2607bf8e5acbebce3dc2892a30da6fb4",
+          "bytes": 1454
+        },
+        {
+          "path": ".github/workflows/compile-test.yml",
+          "mode": "100644",
+          "git_blob": "f22a3a96c14d2672846db650a0e046763977c1fa",
+          "sha256": "63a78cf2285a6cf2f17cdf28634c8295290ae289d2a6fb9616271a28add27570",
+          "bytes": 1587
+        },
+        {
+          "path": ".github/workflows/merge-conflict-reconcile.yml",
+          "mode": "100644",
+          "git_blob": "b6026f5074633270fee39c09e35364cf480eca6d",
+          "sha256": "b37f2d2dc9529984fa4344798b0f81b156fff1c3ef44cacbc79c99b020fb33f1",
+          "bytes": 1237
+        },
+        {
+          "path": ".github/workflows/privacy-secrets.yml",
+          "mode": "100644",
+          "git_blob": "430ff28a643d63a2392a4fe743ea6175ab332e87",
+          "sha256": "a2ad17ce6a6c6345a7c3a3b0c904125f8877d03fbd58f4dc9898d101893bc7c7",
+          "bytes": 1663
+        },
+        {
+          "path": ".github/workflows/quarto-render.yml",
+          "mode": "100644",
+          "git_blob": "c8599c186d7e10a760d8e74a025349fdc169cebc",
+          "sha256": "9dd442642bfc62aada8b56dfaff446cad314adf4c1836a95cdd8ab00b106fd96",
+          "bytes": 1015
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "git_blob": "d272959f2b059fb20deeafb2dce13a5f3f0f1773",
+          "sha256": "7fb88bb6f1a26b082b5a485d78386ae3fb44d97be83c16d9f347725255a26feb",
+          "bytes": 317
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "mode": "100644",
+          "git_blob": "c99b8480e8193a74df9f4240af419c59a39cc475",
+          "sha256": "5d6ddc3f93118b69b875c2f13877ef7b775a9916fa1896540a2190f458379a85",
+          "bytes": 225
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "git_blob": "8fa56c755fbd9915455681e500550ebaf496d4ae",
+          "sha256": "90be6f2c99142b6178a2645aa67b77fb76f9e54ee8111c9fd61443c0324f2405",
+          "bytes": 1186
+        },
+        {
+          "path": "CHANGELOG.md",
+          "mode": "100644",
+          "git_blob": "5d922c94257c1435244e0815a8631758de09bada",
+          "sha256": "c8c2be105f575384c910ddc50a68a928c92cac2f3bd9aad52a35151b0f5a6f7c",
+          "bytes": 769
+        },
+        {
+          "path": "CITATION.cff",
+          "mode": "100644",
+          "git_blob": "87ac92af653d9e27434d2dc6d050dfca8db1eb8e",
+          "sha256": "f662dc107e5d113acdc2f3040d5025c1cf7a8886f9a6ce02ae3c456b6ef5a6e3",
+          "bytes": 424
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "git_blob": "90256a6a1c89c470829ede4264b758c4fdcec9f1",
+          "sha256": "7ae3617ec8bf01da716adbd5b187b940a207cd2fccc0f496465261df8e790532",
+          "bytes": 822
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "git_blob": "79c0606e85b43ceea0c7ef1a7c32af7c4afaf6d5",
+          "sha256": "63dca9c63a7e128006425782b3abf9c373953c9fb250eb63961f3c188bef53b7",
+          "bytes": 1080
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "git_blob": "346bc3b379e55e40fb06c32edc5068ec31a7fb37",
+          "sha256": "ce8352fda16a84140d07b95ed222f29d137db5599b012a78cecda5d11071bc49",
+          "bytes": 4109
+        },
+        {
+          "path": "ROADMAP.md",
+          "mode": "100644",
+          "git_blob": "a15338e172da999a03e87eba21a7d2c755bde6a9",
+          "sha256": "101ce5cc9064a38f0cb97e258ba3ae921a56d23f2ffb5d6599fb18a0bd1c7a33",
+          "bytes": 3443
+        },
+        {
+          "path": "_extensions/unimelb/_extension.yml",
+          "mode": "100644",
+          "git_blob": "bd44ac0e4e6c4ed2db8d4af746ead06803285bbe",
+          "sha256": "91ea609f9632bc3281b337e7a948e1968472f82ee18877defefa8e03a4d11303",
+          "bytes": 281
+        },
+        {
+          "path": "_extensions/unimelb/typst-show.typ",
+          "mode": "100644",
+          "git_blob": "2d869440225912b89d19682343692e13d433789d",
+          "sha256": "8f32682746414c0fef7e57a1aa46ba841373b9c0adaedb5c2f893a0c6e4afb44",
+          "bytes": 424
+        },
+        {
+          "path": "_extensions/unimelb/typst-template.typ",
+          "mode": "100644",
+          "git_blob": "41584107b018404f32f48ef57b974dfaeb7be1cd",
+          "sha256": "dd897e40388969420e217973f508d8c52fdf267eb99aef0cdf0f206341fc300e",
+          "bytes": 1974
+        },
+        {
+          "path": "_quarto.yml",
+          "mode": "100644",
+          "git_blob": "bc69d3babe663ab4287f56a78c1ad90869e65b29",
+          "sha256": "ba5f91e587d76d11f93243b55eb17a3806072811678047603b86459dff382220",
+          "bytes": 942
+        },
+        {
+          "path": "appendices/AppendixA.qmd",
+          "mode": "100644",
+          "git_blob": "eff11e1a4c296671c6ec0a591716a51fff3720af",
+          "sha256": "2d6fe2239b5408a35a4d9f9e2a9cbe820053b0e3f32921a555d520ad4eb888a9",
+          "bytes": 42
+        },
+        {
+          "path": "chapters/Chapter1.qmd",
+          "mode": "100644",
+          "git_blob": "9bcfc5e51f5f65284527e66de2c6a0986124288d",
+          "sha256": "0f6d600e77f7322139b3080e285ab2dec3c4ec15742af34cb7f0463b931d56be",
+          "bytes": 40
+        },
+        {
+          "path": "example/.gitignore",
+          "mode": "100644",
+          "git_blob": "0e3521a7d0ffa7204de529f22a04279859987797",
+          "sha256": "d389b2ac2ec29824307d2e6f1d3469ddef4e8a1f4ecb1b16ffb1e81e2501b371",
+          "bytes": 29
+        },
+        {
+          "path": "example/Figures/synthetic-process.png",
+          "mode": "100644",
+          "git_blob": "0a423d76d5b781ab9e982f1073805e954144313b",
+          "sha256": "8747f055c5fbd94451f7dc0981e3c98a9b664b9540a6c526965cb8a21761e643",
+          "bytes": 13802
+        },
+        {
+          "path": "example/Figures/synthetic-process.svg",
+          "mode": "100644",
+          "git_blob": "8addba51343a26046fa88f7373459a3e7fed67a8",
+          "sha256": "a6feadfeab018b73fbc7fd85d43e0c90479ec329c8f9a93915d092a7cc671505",
+          "bytes": 629
+        },
+        {
+          "path": "example/Figures/unimelb_logo-eps-converted-to.pdf",
+          "mode": "100644",
+          "git_blob": "19051a7d93c6473034df6dbb90846af9a6f345bb",
+          "sha256": "fec00570697749051a0156296409611f88e2c5e13ffb2bf414a8874a88400004",
+          "bytes": 61832
+        },
+        {
+          "path": "example/Figures/unimelb_logo.eps",
+          "mode": "100644",
+          "git_blob": "f338a92e453f16bf010259fa7f464d47c808efc3",
+          "sha256": "fff8d00258fba44d6cb54428490302c5655f9b590e3862c0850e9e3fb94eaeb3",
+          "bytes": 1223158
+        },
+        {
+          "path": "example/Figures/unimelb_logo/logo-icon.svg",
+          "mode": "100644",
+          "git_blob": "b1d905a6415ec7dc5df55725e52f72bbf196193b",
+          "sha256": "ed44126368a587fa568d82796c6073f0fd8c1a7478b94483192ab25154c47c39",
+          "bytes": 56108
+        },
+        {
+          "path": "example/Figures/unimelb_logo/note.md",
+          "mode": "100644",
+          "git_blob": "d30d7e11278f8b11affbf7dcc6b5e42612a6654d",
+          "sha256": "284376f8fd0fe3287c519691bd8369ea4066f15d835a0f73bf4163f23f020cb5",
+          "bytes": 276
+        },
+        {
+          "path": "example/_extensions/unimelb/_extension.yml",
+          "mode": "100644",
+          "git_blob": "1daea2d69eab7f28ae472c2d7ccb522cf32b8796",
+          "sha256": "a665dbbed39753f9191a59e9e1a93d2bf4223ace0f1016fe81dbd3880ea0f517",
+          "bytes": 430
+        },
+        {
+          "path": "example/_quarto.yml",
+          "mode": "100644",
+          "git_blob": "d34e48ecd00c62ed4a99f709fc506e253d9470ef",
+          "sha256": "45089f292b99f448eebde44a7285f3cad8c8bdf607a6fcc9104e2ee5df2b6e73",
+          "bytes": 1146
+        },
+        {
+          "path": "example/appendices/AppendixA.qmd",
+          "mode": "100644",
+          "git_blob": "6dabd65c322f2cb0b671b426e01436b96d4d781d",
+          "sha256": "6737abe60c316a8acdae94b5b9e8da50b11c75467f1fbc54b9a42ebe5c43d308",
+          "bytes": 3032
+        },
+        {
+          "path": "example/bibliography.bib",
+          "mode": "100644",
+          "git_blob": "02322e4094f189b886d078ba287b9ccc3fe496a1",
+          "sha256": "585d87f2296c1b7b5077933e3741950426063ddf99ec7c305d4c9f6dddb3a321",
+          "bytes": 3531
+        },
+        {
+          "path": "example/chapters/Chapter1.qmd",
+          "mode": "100644",
+          "git_blob": "4cd48771ff4cc82473ba144e3aa82b7bc54a0d92",
+          "sha256": "cfaaba0db4233edb52dc63426a8646e563d8ac7f9651f6f9a3c7a36426bcf5de",
+          "bytes": 3957
+        },
+        {
+          "path": "example/chapters/Chapter1_files/figure-pdf/fig-tikz_example-1.pdf",
+          "mode": "100644",
+          "git_blob": "d7501b94f3904102655ccc85c9b8fe798c4c2a5e",
+          "sha256": "3d6669bfe3c4bc7524a4937715af09a6eadafe3452c44058e64914c00b584333",
+          "bytes": 4083
+        },
+        {
+          "path": "example/index.qmd",
+          "mode": "100644",
+          "git_blob": "f26f7331674b5e7da6938425e317790ad0cdf27a",
+          "sha256": "9e1cf946fc9fde0b8d53a05e557a7ec8f82ef7a551b53cabcbd8fea5464c4cfd",
+          "bytes": 257
+        },
+        {
+          "path": "example/preamble/Abbreviations.qmd",
+          "mode": "100644",
+          "git_blob": "0a86946c9921615870ed9b3850a731988017176e",
+          "sha256": "dd1dc327545a4e1b2e7a0f812be3a4db9b3e060465705b9b57ad804d446a15f5",
+          "bytes": 146
+        },
+        {
+          "path": "example/preamble/Abstract.qmd",
+          "mode": "100644",
+          "git_blob": "9c480ce8f900282519ad8931d8985818ff7b68b6",
+          "sha256": "0d9a1c8d03c28934d31ce9b6b893d68371b3938abc83407c45087c878a358dd8",
+          "bytes": 140
+        },
+        {
+          "path": "example/preamble/Acknowledgements.qmd",
+          "mode": "100644",
+          "git_blob": "3e388809331c321933fc23dff3804e2e1208c80e",
+          "sha256": "e7305a80bfeec0d99f511d81e63d16370d55ddac075876e714d477c665d3587b",
+          "bytes": 122
+        },
+        {
+          "path": "example/preamble/Constants.qmd",
+          "mode": "100644",
+          "git_blob": "a61bdcb1f2d6280abaa7f1bb6e4c4592937cc8ef",
+          "sha256": "1fe67544eaa3690f64cc0db8243683f713b60f54af70ad234371ae151eb83cfd",
+          "bytes": 261
+        },
+        {
+          "path": "example/preamble/Declaration.qmd",
+          "mode": "100644",
+          "git_blob": "58f19cf1b2638a8ec2e05e808d1380fa93a722f7",
+          "sha256": "ce9d7e9e1f1467d2a28fb6fc37070a109e2c14b1143733f9fcccb9d5366869c0",
+          "bytes": 597
+        },
+        {
+          "path": "example/preamble/Glossary.qmd",
+          "mode": "100644",
+          "git_blob": "94cea8553d04cc491bec145f8fcd4b4f28d63cef",
+          "sha256": "fab0dea21f8eef06e2b7cf981144849aff9fc89dc6e4924c16ae7750a4ce0d5e",
+          "bytes": 80
+        },
+        {
+          "path": "example/preamble/Preface.qmd",
+          "mode": "100644",
+          "git_blob": "774f7056a6f5d2022010e307ee2a6a4e3b659513",
+          "sha256": "a02d04b74a87213787afe12b89cb98f05a1c553efc56c9b962837e5812dbfd76",
+          "bytes": 1448
+        },
+        {
+          "path": "example/preamble/Symbols.qmd",
+          "mode": "100644",
+          "git_blob": "1f534271ae3bca1af2aecfa6fe8ba942e8d86aaa",
+          "sha256": "111f0d44ee60212880f572b1d4fdad83e1d020ec5027fc950d11bb4c26873695",
+          "bytes": 266
+        },
+        {
+          "path": "index.qmd",
+          "mode": "100644",
+          "git_blob": "aaa2b7699d3fcbbe029fdf1dadb49e508ac203c0",
+          "sha256": "526988270e85def8ce8ef2b6fc143ff270214ca7115557ed416f07ea7830f019",
+          "bytes": 290
+        },
+        {
+          "path": "preamble/Abstract.qmd",
+          "mode": "100644",
+          "git_blob": "6ad92a7704200b62bf20002e5cd06ae7fc88a26d",
+          "sha256": "1e6e14208820099023b700cb9fe30b14029a1e9fd67ed6d58221b84f313a7368",
+          "bytes": 34
+        },
+        {
+          "path": "preamble/Acknowledgements.qmd",
+          "mode": "100644",
+          "git_blob": "f67bcd4de2f99becab9bc39a921b9c606e79f02d",
+          "sha256": "6033e78a4360bb8f37742a7195fa6aef14082413ab1af274ee184e42381bec90",
+          "bytes": 45
+        },
+        {
+          "path": "preamble/Declaration.qmd",
+          "mode": "100644",
+          "git_blob": "91a5aadc3a02d1fb34a1d812b094559fe2fe7ba0",
+          "sha256": "7257ab8d1b9c7d3aa30c8bb7dbaf101896b8220f89ae0af4cd1809a10f584f8b",
+          "bytes": 184
+        },
+        {
+          "path": "renovate.json",
+          "mode": "100644",
+          "git_blob": "1c5b3ba6a04034c0ab4d4e0becdcd9c370177780",
+          "sha256": "6925848b716498967c9b567dab6249270ec8c084edac7223836ae37b691df01d",
+          "bytes": 128
+        },
+        {
+          "path": "requirements.txt",
+          "mode": "100644",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "scripts/verify.py",
+          "mode": "100644",
+          "git_blob": "5a70c296ba6a1e1c35228baed790ae43883fb7c6",
+          "sha256": "c488fc3be1829c8b8d78b782f2e399d0efe66f56e5116ad96ffadb85011b07ba",
+          "bytes": 4122
+        },
+        {
+          "path": "templates/before-body.tex",
+          "mode": "100644",
+          "git_blob": "2b99a2aea9e68f7b34abf2abab85212ba107286e",
+          "sha256": "02acdc0cd5db58dfeaa0d99dff8b8794ad10449a29be5bf2b2ed53f9ebc3c8f1",
+          "bytes": 382
+        },
+        {
+          "path": "templates/thesis.typ",
+          "mode": "100644",
+          "git_blob": "f538b04dcec8702fc716e931fa1de3e9aac12ab4",
+          "sha256": "4e1ed610292eafd53c61fa96bdb2f6718ff573ef62d5ca8c619a280e55ab9764",
+          "bytes": 215
+        },
+        {
+          "path": "templates/unimelb.tex",
+          "mode": "100644",
+          "git_blob": "ac9d8f85d0fd545ded4d791b0325d091b7ba1fa4",
+          "sha256": "7633095b02f65d9f281d891b97778f788d28f9d50dd0b4ad4dbf17ae647e26ac",
+          "bytes": 127
+        }
+      ],
+      "source_checks": "Source PR checks passed; receiving-main execution recorded separately."
+    }
+  ]
+}

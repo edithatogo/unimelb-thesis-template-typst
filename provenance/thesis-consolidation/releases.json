@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-13",
+  "latex": [
+    {
+      "tag": "v1.2.0",
+      "name": "Release v1.2.0: 2025 Guidelines Compliance",
+      "published_at": "2025-09-11T13:24:30Z",
+      "url": "https://github.com/edithatogo/unimelb-thesis-template-latex/releases/tag/v1.2.0",
+      "body": "Updated to University of Melbourne 2025 thesis preparation guidelines, added ORCID support, removed university logo, enhanced CI/CD, and fixed documentation.\n\n## What's Changed\n* feat: Add University of Melbourne SVG logo and update documentation by @edithatogo in https://github.com/edithatogo/unimelb-thesis-template-latex/pull/3\n* Dev by @edithatogo in https://github.com/edithatogo/unimelb-thesis-template-latex/pull/4\n* fix: Update GitHub Actions workflow by @edithatogo in https://github.com/edithatogo/unimelb-thesis-template-latex/pull/5\n* Dev by @edithatogo in https://github.com/edithatogo/unimelb-thesis-template-latex/pull/6\n\n\n**Full Changelog**: https://github.com/edithatogo/unimelb-thesis-template-latex/commits/v1.2.0",
+      "target_commitish": "main",
+      "assets": [
+        {
+          "name": "Thesis.pdf",
+          "size": 11752,
+          "url": "https://github.com/edithatogo/unimelb-thesis-template-latex/releases/download/v1.2.0/Thesis.pdf",
+          "digest": "sha256:65abe83cc0398ef8276c53d25c861228f49116c09a7c2e78d7a3790090a1ae1d",
+          "preserved_path": "provenance/thesis-consolidation/releases/latex/v1.2.0/Thesis.pdf",
+          "validation": {
+            "status": "invalid-historical-pdf",
+            "reason": "Published bytes match the release asset digest, but Poppler rejects the missing trailer/xref table. Preserve as historical evidence; do not use as current build validation."
+          }
+        }
+      ],
+      "tag_object": "7e50a51b997b33b183414855f7f730b686b6f385",
+      "source_commit": "29603e97bf8a796a588177e2ba1d2af5779ee527",
+      "tag_source": "https://api.github.com/repos/edithatogo/unimelb-thesis-template-latex/git/tags/7e50a51b997b33b183414855f7f730b686b6f385"
+    }
+  ],
+  "quarto": [],
+  "scope": "Legacy metadata/bytes retained without reissuing or claiming current submission approval."
+}

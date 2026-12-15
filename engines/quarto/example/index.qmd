@@ -1,0 +1,5 @@
+# Preface {.unnumbered}
+
+This is the main index file for the Quarto thesis template. The content of the thesis is organized into chapters and appendices, which are defined in `_quarto.yml`.
+
+See the `README.md` for instructions on how to use this template.
