@@ -1,3 +1,6 @@
+> Historical preparation record. PR #44 has since been received and qualified;
+> see [the receiving-main receipt](receiving-main-2026-12-15.md) for current status.
+
 # Thesis receiving reconciliation — 15 December 2026
 
 ## Source and ownership

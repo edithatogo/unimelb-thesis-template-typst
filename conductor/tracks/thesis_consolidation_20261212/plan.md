@@ -19,12 +19,12 @@
   Quarto ba1bbc0d3122ec3897f96228c5dc1cf004dde2cb (54 files). No source adaptation.
   Preserve release metadata/bytes and unresolved issue bodies; the historical
   LaTeX v1.2.0 PDF is explicitly invalid and is not build evidence.
-- [~] Install current qualified dependencies, document useful alternatives and
-  exclusions, run source/native/coverage/receiving checks on the exact candidate.
-- [~] Prepare the existing PR #44 for authorized sequential integration and record
-  actual main-branch checks after receipt. Its source import is not on current
-  main. The authorized GitHub connection has verified the old candidate's checks
-  and eight enforced contexts; the updated candidate still needs fresh CI.
+- [x] Install the qualified dependencies, document alternatives and exclusions,
+  and pass source/native/coverage/receiving checks on the exact candidate.
+- [x] Receive existing PR #44 at `173e178cf6b01c06fde78ed8d8cc3497826edb28`
+  after all 19 applicable candidate checks passed; all 17 applicable receiving-main
+  checks subsequently passed. Eight contexts remain enforced; all five additional
+  desired native/security contexts were also checked without changing settings.
 - [ ] Give the owner a donor-by-donor go/no-go receipt after receiving, consumer,
   history and release checks. The owner will handle eligible retirement on the
   Mac. No visibility, archival or deletion action is authorized in this chat.
@@ -67,7 +67,7 @@ Both new jobs and coverage must qualify before merge. The five added desired
 required checks are not yet active: GitHub's save requires account reauthentication
 and the settings readback still contains the original eight checks.
 
-## Local continuation — 15 December 2026
+## Historical preparation — before PR #44 reception on 15 December 2026
 
 The preceding results describe earlier source candidates. Fresh Git and
 authorized GitHub API observations still find open, unmerged PR #44 at
@@ -105,3 +105,11 @@ qualify the local reconciliation or the forthcoming updated head.
   qualification gates. Root may integrate the existing PR
   after its ordinary checks pass; this local preparation is not receipt and
   does not retire donors.
+
+## Received source — 15 December 2026
+
+The [receiving-main receipt](receiving-main-2026-12-15.md) supersedes the
+preparation-only state above. Both engines are received and their native and
+preservation checks passed. The track remains open for owner-managed retirement
+and the unchanged offline-security obligations; neither operational security
+deployment nor whole-programme thesis acceptance is inferred.

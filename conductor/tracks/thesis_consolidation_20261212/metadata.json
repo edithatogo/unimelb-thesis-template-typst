@@ -10,7 +10,17 @@
     "edithatogo/unimelb-thesis-template-latex",
     "edithatogo/unimelb-thesis-template-quarto"
   ],
-  "source_import_status": "exact-merged-source-imported-receiving-qualification-pending",
+  "source_import_status": "received-on-main-qualified",
   "retirement_status": "owner-managed-on-Mac-not-performed",
-  "receiving_preparation_merge": "b8c8f186fb47d5f4814470aa3f49d1a0e9fd6e09"
+  "receiving_preparation_merge": "b8c8f186fb47d5f4814470aa3f49d1a0e9fd6e09",
+  "receiving_source": {
+    "pull_request": 44,
+    "head_sha": "6681254d70a8465ebf851b82b2d63d55fe8c9f83",
+    "merge_sha": "173e178cf6b01c06fde78ed8d8cc3497826edb28",
+    "tree_sha": "1dd5351614ab5256730f977f3ff4164ec89feb7e",
+    "applicable_pr_checks_passed": 19,
+    "applicable_main_checks_passed": 17,
+    "receipt": "receiving-main-2026-12-15.md"
+  },
+  "offline_security_qualified": false
 }
