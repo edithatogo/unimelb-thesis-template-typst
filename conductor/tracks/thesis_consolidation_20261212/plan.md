@@ -21,8 +21,13 @@
   LaTeX v1.2.0 PDF is explicitly invalid and is not build evidence.
 - [~] Install current qualified dependencies, document useful alternatives and
   exclusions, run source/native/coverage/receiving checks on the exact candidate.
-- [ ] Merge receiving PR and record main-branch checks; root may then make verified
-  donors private and archive them. No donor has been retired by this track yet.
+- [~] Prepare the existing PR #44 for authorized sequential integration and record
+  actual main-branch checks after receipt. Its source import is not on current
+  main. The authorized GitHub connection has verified the old candidate's checks
+  and eight enforced contexts; the updated candidate still needs fresh CI.
+- [ ] Give the owner a donor-by-donor go/no-go receipt after receiving, consumer,
+  history and release checks. The owner will handle eligible retirement on the
+  Mac. No visibility, archival or deletion action is authorized in this chat.
 
 ## Current receiving qualification
 
@@ -61,3 +66,42 @@ the adjusted helper path, current pinned analyzer and uploads still disabled.
 Both new jobs and coverage must qualify before merge. The five added desired
 required checks are not yet active: GitHub's save requires account reauthentication
 and the settings readback still contains the original eight checks.
+
+## Local continuation — 15 December 2026
+
+The preceding results describe earlier source candidates. Fresh Git and
+authorized GitHub API observations still find open, unmerged PR #44 at
+`3807e136f1403b4a43c80fee80ae19028b2bdcd7` and main at
+`a993b442fad7565db271dcdeaf9f874e6501fc83`. Main has no imported engines.
+That existing PR head has 19 successful checks and one event-skipped extended
+property job. GitHub reports its merge state as dirty; the old checks do not
+qualify the local reconciliation or the forthcoming updated head.
+
+- [x] Reconcile current main locally with the existing candidate, preserving its
+  `utils/style.typ` bytes: the candidate already contains main's three updated
+  package pins. This changes local ancestry without changing the candidate tree.
+- [x] Add preserved-release byte, size and path checks with corruption, truncation,
+  traversal, symlink and duplicate-entry regression cases. Historical release
+  metadata and donor source bytes remain unchanged.
+- [x] Bind the shared Typst workflow to received standards commit
+  `c8ca38b069c7388303863fdc2d80080303dca2f9`; its workflow blob is identical to the
+  previously reviewed `61bb1a8d74bf58400111444bc1eb70162d83ee24` source.
+- [x] Record locally available verification and packaging results in the
+  [receiving reconciliation](receiving-reconciliation-2026-12-15.md).
+- [x] Read back active ruleset 27266891: eight required contexts, strict current
+  base, zero mandatory approvals and required review-thread resolution. The
+  proposed thirteen-context file is still not active; no settings were changed.
+- [x] Complete the current donor release inventory and reconcile existing restore
+  receipts. LaTeX advertises only v1.2.0 and its unchanged historical PDF;
+  v1.2.1 is a preserved annotated tag with no GitHub release or attachments.
+  Quarto advertises no releases. Both self-contained Git bundles passed an
+  independent restore with full ref and tree equality. These results do not
+  qualify receiving builds or authorize retirement.
+- [!] Keep Conductor PR #45 on hold. It changes only the gitlink from locked
+  `7a5c560a4fdf5297be58594cc37527eb12790272` to
+  `6e8f9a860bcdd6a2c423473c12e745200688c633`; template verification and Python
+  coverage fail on its exact head. The existing paired gitlink/lock is retained.
+- [!] Preserve updated-candidate CI, receiving-main and offline-security
+  qualification gates. Root may integrate the existing PR
+  after its ordinary checks pass; this local preparation is not receipt and
+  does not retire donors.

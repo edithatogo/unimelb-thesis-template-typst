@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "repository": "https://github.com/edithatogo/unimelb-thesis-template-latex.git",
+  "method": "Verified Git ls-remote; no GitHub Releases API access",
+  "main": "846566cac172774d8d5a0168e9ea9fb7120cb84c",
+  "tags": [
+    {
+      "tag": "v1.2.0",
+      "tag_object": "7e50a51b997b33b183414855f7f730b686b6f385",
+      "source_commit": "29603e97bf8a796a588177e2ba1d2af5779ee527"
+    },
+    {
+      "tag": "v1.2.1",
+      "tag_object": "5f9d6f6de9317e327849c0f9c6cf412bd4c7aedc",
+      "source_commit": "5f961659244537800a3e561a80cb691113298344"
+    }
+  ],
+  "release_attachments": {
+    "current_inventory": "unknown",
+    "reason": "Authenticated gh access is unavailable. Git tag and source-tree evidence does not enumerate GitHub release attachments.",
+    "historical_snapshot": "releases.json",
+    "v1.2.1_inventory": "unknown",
+    "complete_preservation_claimed": false
+  },
+  "historical_metadata_modified": false,
+  "new_release_published": false
+}

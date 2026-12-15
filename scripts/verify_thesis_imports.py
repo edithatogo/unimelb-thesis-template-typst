@@ -9,6 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'provenance/thesis-consolidation/source-manifest.json'
+RELEASES = 'provenance/thesis-consolidation/releases.json'
+RELEASE_DIRECTORY = 'provenance/thesis-consolidation/releases'
 
 
 def confined(root: Path, relative: str) -> Path:
@@ -66,9 +68,52 @@ def verify(root: Path = ROOT) -> dict:
     return result
 
 
+def verify_release_assets(root: Path = ROOT) -> dict:
+    """Check recorded historical asset bytes, not PDF validity or inventory completeness."""
+    root = root.resolve()
+    data = json.loads(confined(root, RELEASES).read_text())
+    if data.get('schema_version') != 1:
+        raise ValueError('Unsupported release manifest')
+    result = {}
+    seen = set()
+    for engine in ('latex', 'quarto'):
+        releases = data[engine]
+        if not isinstance(releases, list):
+            raise ValueError('Release inventory must be a list')
+        assets = []
+        for release in releases:
+            tag = release['tag']
+            if not isinstance(tag, str) or tag in ('', '.', '..') or '/' in tag or '\\' in tag:
+                raise ValueError('Unsafe release tag')
+            if not isinstance(release['assets'], list):
+                raise ValueError('Release assets must be a list')
+            for asset in release['assets']:
+                name = asset['name']
+                if not isinstance(name, str) or name in ('', '.', '..') or '/' in name or '\\' in name:
+                    raise ValueError('Unsafe release asset name')
+                expected_path = f'{RELEASE_DIRECTORY}/{engine}/{tag}/{name}'
+                if asset['preserved_path'] != expected_path:
+                    raise ValueError('Unexpected release asset path')
+                if expected_path in seen:
+                    raise ValueError('Duplicate release asset path')
+                seen.add(expected_path)
+                path = confined(root, expected_path)
+                content = path.read_bytes()
+                if type(asset['size']) is not int or asset['size'] != len(content):
+                    raise ValueError('Historical release asset size differs: ' + expected_path)
+                digest = 'sha256:' + hashlib.sha256(content).hexdigest()
+                if asset['digest'] != digest:
+                    raise ValueError('Historical release asset digest differs: ' + expected_path)
+                assets.append({'tag': tag, 'name': name, 'preserved_path': expected_path,
+                               'size': len(content), 'digest': digest})
+        result[engine] = assets
+    return result
+
+
 def main() -> int:
     try:
-        print(json.dumps({'status': 'preserved-source-integrity', 'engines': verify()}, indent=2))
+        print(json.dumps({'status': 'preserved-source-integrity', 'engines': verify(),
+                          'historical_release_assets': verify_release_assets()}, indent=2))
     except (OSError, ValueError, TypeError, KeyError) as error:
         print('Thesis source integrity failed: ' + str(error), file=sys.stderr)
         return 1

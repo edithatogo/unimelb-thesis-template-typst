@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         profile: [default, draft, screen, print]
-    uses: edithatogo/repository-standards/.github/workflows/typst-ci.yml@61bb1a8d74bf58400111444bc1eb70162d83ee24 # reviewed shared formatter update
+    uses: edithatogo/repository-standards/.github/workflows/typst-ci.yml@c8ca38b069c7388303863fdc2d80080303dca2f9 # received shared formatter workflow; identical reviewed blob
     with:
       root-file: thesis.typ
       output-file: build/thesis-${{ matrix.profile }}.pdf
