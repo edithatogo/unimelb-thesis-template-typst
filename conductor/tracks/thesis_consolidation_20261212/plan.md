@@ -183,3 +183,46 @@ owners. Neither its prior donor closure nor source reception completes those
 requirements. Receiver settings activation is now verified as recorded above;
 offline qualification, institutional decisions and owner-managed retirement
 retain their existing boundaries.
+
+## Central LaTeX evidence export — 17 December 2026
+
+The receiver now supplies the LaTeX half of the existing central receipt
+integration requested by
+[repository-standards #5](https://github.com/edithatogo/repository-standards/issues/5).
+`scripts/export_latex_receipt.py` runs after all native stages and emits the
+unchanged central v1 `verification-receipt.json` plus the independently versioned
+`latex-requirement-status.json` inside the existing LaTeX artifact. The imported
+engine files and canonical contract remain unchanged.
+
+The exporter binds the actual clean receiver commit and tree, the native job's
+start and observed completion times, the pinned contract and all 18 canonical
+normalization cases. It checks the final example PDF, provenance and retained
+replay reports against their actual PDF bytes, preserves the replay's actual
+binary-equality result, and inventories every available uploaded native file.
+Input reads are limited to 4,096 linked artifacts including the sidecar, 32 MiB
+per file, 4 MiB per native JSON report and 256 MiB per bundle including the
+sidecar. The central wrapper has its separate 1 MiB limit.
+Changes during export, stale or missing artifacts, links, duplicate JSON keys,
+wrong source identity, altered fixture outcomes and unsupported approval claims
+prevent a partial receipt from being emitted. A new attempt invalidates any
+previous successful output before reading its inputs.
+
+The overall result remains `partial`. Six checks describe available native
+evidence and seven skipped gates preserve full-contract acceptance,
+institutional approval, publication rights, rendered PDF accessibility,
+independent reproducibility, release authorization and metadata-specimen
+retention. The native contract report records one rendered metadata-only
+specimen, but its producer deletes that temporary PDF. The sidecar therefore
+records `contract_pdf_retained: false` and `pdf_retention: uncollected`; the
+separate retained example PDF is never substituted for it.
+
+Fifteen focused exporter tests pass with the declared pinned Python dependencies
+on Python 3.15.1, alongside the four replay-preservation tests. They check exact
+native-byte inventory, source and case tampering, stale-output invalidation,
+qualification limits and all three resource bounds. The earlier local
+dependency-provisioning interruption has been resolved: `make verify-python`
+passed 127 contract and 368 maintenance tests including the three boundary
+cases. `make verify` passed its source, property and Python stages,
+then stopped because the `typst` executable is unavailable. Native candidate
+execution, artifact inspection, central-consumer verification and receiving-main
+evidence remain required; these synthetic tests do not supply them.

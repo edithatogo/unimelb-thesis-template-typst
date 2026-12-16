@@ -57,6 +57,7 @@ jobs:
             python3 -m venv build/engine-venv
             build/engine-venv/bin/python -m pip install --disable-pip-version-check --no-input -r ../../requirements-dev.txt
             export PATH="$PWD/build/engine-venv/bin:$PATH"
+            latex_evidence_started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             make coverage PYTHON=python
             make replay PYTHON=python
             # Preserve the two successful replay products before provenance
@@ -71,6 +72,7 @@ jobs:
             python -m scripts.provenance_manifest
             python -m scripts.tagging_inventory > build/a11y-readiness.json
             python -m scripts.rights_projection examples/public-rights-synthetic.json > build/rights-preflight.json
+            python ../../scripts/export_latex_receipt.py --upstream build/contract-upstream --started-at "$latex_evidence_started_at"
       - name: Make generated engine evidence readable
         if: always()
         run: |
@@ -91,6 +93,8 @@ jobs:
             engines/latex/build/contract/latex-native-report.json
             engines/latex/build/a11y-readiness.json
             engines/latex/build/rights-preflight.json
+            engines/latex/build/latex-requirement-status.json
+            engines/latex/build/verification-receipt.json
           if-no-files-found: error
           retention-days: 14
 
