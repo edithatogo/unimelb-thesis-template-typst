@@ -200,7 +200,7 @@ normalization cases. It checks the final example PDF, provenance and retained
 replay reports against their actual PDF bytes, preserves the replay's actual
 binary-equality result, and inventories every available uploaded native file.
 Input reads are limited to 4,096 linked artifacts including the sidecar, 32 MiB
-per file, 4 MiB per native JSON report and 256 MiB per bundle including the
+per file, 4 MiB per JSON artifact and 256 MiB per bundle including the
 sidecar. The central wrapper has its separate 1 MiB limit.
 Changes during export, stale or missing artifacts, links, duplicate JSON keys,
 wrong source identity, altered fixture outcomes and unsupported approval claims

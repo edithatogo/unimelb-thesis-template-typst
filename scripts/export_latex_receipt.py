@@ -146,7 +146,7 @@ def collect(root, started):
         path = evidence.confined_file(root, name)
         require(path.stat().st_mtime >= started.timestamp(), "stale-artifact",
                 "Every exported artifact must have been written after this native job started.")
-        per_file_limit = MAX_JSON_BYTES if name in NATIVE.values() and name.endswith(".json") else MAX_ARTIFACT_BYTES
+        per_file_limit = MAX_JSON_BYTES if name.endswith(".json") else MAX_ARTIFACT_BYTES
         data = read_artifact(path, min(per_file_limit, MAX_TOTAL_BYTES - total))
         total += len(data)
         contents[name] = data

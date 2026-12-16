@@ -237,6 +237,14 @@ class LatexReceiptExportTests(unittest.TestCase):
             with self.assertRaises(exporter.evidence.ReceiptError) as caught:
                 exporter.read_artifact(path, path.stat().st_size - 1)
         self.assertEqual(caught.exception.code, "artifact-limit")
+        # Extra uploaded JSON must obey the same limit as the named reports.
+        limit = max(path.stat().st_size for path in self.output.rglob("*.json")) + 1
+        extra = self.output / "verification/extra.json"
+        extra.write_text(json.dumps({"synthetic_padding": "x" * limit}), encoding="utf-8")
+        with patch.object(exporter, "MAX_JSON_BYTES", limit):
+            with self.assertRaises(exporter.evidence.ReceiptError) as caught:
+                exporter.collect(self.output, self.started)
+        self.assertEqual(caught.exception.code, "artifact-limit")
 
     def test_total_size_limit_rejects_accumulation_at_the_boundary(self):
         moment = datetime.now(timezone.utc)
