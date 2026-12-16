@@ -23,13 +23,41 @@
   and pass source/native/coverage/receiving checks on the exact candidate.
 - [x] Receive existing PR #44 at `173e178cf6b01c06fde78ed8d8cc3497826edb28`
   after all 19 applicable candidate checks passed; all 17 applicable receiving-main
-  checks subsequently passed. Eight contexts remain enforced; all five additional
-  desired native/security contexts were also checked without changing settings.
+  checks subsequently passed. At that checkpoint eight contexts were enforced;
+  the five additional desired native/security contexts also passed. Their later
+  activation is recorded in the current qualification below.
+- [x] Activate and independently read back all thirteen desired required check
+  contexts in receiver ruleset 27266891 on 17 December 2026, preserving the
+  existing solo-maintainer protection and recovery policy.
+- [~] Preserve the LaTeX replay pair before the later provenance build resets its
+  working evidence, retain it in the receiving artifact, and carry the unfinished
+  donor #18 requirements into the existing receiver UMTHESIS ownership. Qualify
+  the new receiving workflow on its own candidate and receiving revisions.
 - [ ] Give the owner a donor-by-donor go/no-go receipt after receiving, consumer,
   history and release checks. The owner will handle eligible retirement on the
   Mac. No visibility, archival or deletion action is authorized in this chat.
 
-## Current receiving qualification
+## Current receiving qualification — 17 December 2026
+
+Live receiver ruleset [27266891](https://github.com/edithatogo/unimelb-thesis-template-typst/rules/27266891)
+now enforces all thirteen contexts in the versioned policy. The saved settings
+were independently read back with provider `updated_at`
+`2026-12-17T08:46:35.817+11:00`. Every required check is bound to GitHub Actions
+app `15368`; strict current-base checks, zero mandatory approvals, required review
+conversation resolution, force-push/deletion protection and owner recovery remain
+in place.
+
+The five additional enforced contexts are `LaTeX engine and preserved capabilities`,
+`Quarto Typst and HTML books`, `Quarto LuaLaTeX books`, `CodeQL CI (actions)` and
+`CodeQL CI (python)`. Their activation closes the gap between the eight
+previously enforced checks and thirteen desired checks. The earlier reauthentication obstacle is resolved; it is retained
+below only as historical evidence. This settings readback does not qualify the
+new replay-retention candidate or complete the remaining thesis programme.
+
+## Historical candidate qualification — before receiving PR #44
+
+The observations in this section describe the earlier candidate and settings.
+The receiving-main receipt and current thirteen-check readback supersede them.
 
 Conductor preparation PR #43 merged as b8c8f186fb47d5f4814470aa3f49d1a0e9fd6e09
 with all ordinary exact-head checks passing, including actual native receipt and
@@ -113,3 +141,45 @@ preparation-only state above. Both engines are received and their native and
 preservation checks passed. The track remains open for owner-managed retirement
 and the unchanged offline-security obligations; neither operational security
 deployment nor whole-programme thesis acceptance is inferred.
+
+## Replay evidence follow-up — 17 December 2026
+
+At receiving revision `b4f7b155d25c9cca83cf845a0efc7234d20666f4`, the
+[native LaTeX job](https://github.com/edithatogo/unimelb-thesis-template-typst/actions/runs/49532354722/job/152499683532)
+passed replay, but its subsequent fresh provenance build cleared both verifier
+working directories. The downloaded receiving artifact therefore retained the
+later provenance build and lost the replay reports and PDFs. The native log's
+replay success remains valid within its same-toolchain scope; the missing
+retained pair is a separate evidence-preservation defect.
+
+The receiving workflow candidate now copies the two original reports and PDFs
+into `engines/latex/build/replay-evidence/` immediately after successful replay,
+before later native stages can reset those directories. It retains their exact
+bytes in the existing LaTeX artifact and stops on a missing input or an existing
+snapshot destination. The imported verifier's stale-output cleanup is unchanged;
+all 87 LaTeX and 54 Quarto source files still pass the original import manifest
+with zero adaptations.
+
+Four focused regression tests first failed on the missing preservation and then
+passed. They execute the actual workflow commands, exercise the imported
+verifier's real cleanup, check both PDF/report identities after the reset,
+preserve an explicit false binary-equality result, and reject missing or reused
+snapshot inputs. `python3 scripts/verify_thesis_imports.py` and
+`git diff --check` also pass locally. These synthetic checks do not supply a new
+compiler run or whole-programme acceptance. Fresh candidate and receiving-main
+native jobs must retain both replay products before this follow-up is accepted.
+
+The focused regression suite also passed on Python 3.15.3. Additional full local
+`make verify` and `make verify-python` gates were not executed: the workspace
+disconnected during provisioning of the declared pinned Python dependencies.
+Native tooling was incomplete (`typst`, `qpdf` and `biber` were absent from the
+checked command path). Preserve these capability gaps and require the native
+GitHub full-suite and engine jobs on the candidate; the earlier receiving run
+cannot qualify changed workflow bytes.
+
+The [preserved backlog](backlog.md) now explicitly retains unfinished LaTeX #18
+acceptance under the existing receiver UMTHESIS track and contract/evidence
+owners. Neither its prior donor closure nor source reception completes those
+requirements. Receiver settings activation is now verified as recorded above;
+offline qualification, institutional decisions and owner-managed retirement
+retain their existing boundaries.
