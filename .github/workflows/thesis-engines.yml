@@ -44,6 +44,7 @@ jobs:
         with:
           docker_image: ghcr.io/xu-cheng/texlive-debian:latest@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
           run: |
+            set -euo pipefail
             export DEBIAN_FRONTEND=noninteractive
             apt-get update -qq
             apt-get install --yes --no-install-recommends git make python3 python3-venv qpdf poppler-utils
@@ -56,13 +57,22 @@ jobs:
             python3 -m venv build/engine-venv
             build/engine-venv/bin/python -m pip install --disable-pip-version-check --no-input -r ../../requirements-dev.txt
             export PATH="$PWD/build/engine-venv/bin:$PATH"
+            latex_evidence_started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             make coverage PYTHON=python
             make replay PYTHON=python
+            # Preserve the two successful replay products before provenance
+            # performs a fresh build and resets the verifier-owned directories.
+            mkdir build/replay-evidence
+            cp build/verification/report.json build/replay-evidence/first-report.json
+            cp build/verification/Thesis.pdf build/replay-evidence/first.pdf
+            cp build/replay/report.json build/replay-evidence/second-report.json
+            cp build/replay/Thesis.pdf build/replay-evidence/second.pdf
             python -m scripts.verify_science
             python -m scripts.contract_consumer --upstream build/contract-upstream
             python -m scripts.provenance_manifest
             python -m scripts.tagging_inventory > build/a11y-readiness.json
             python -m scripts.rights_projection examples/public-rights-synthetic.json > build/rights-preflight.json
+            python ../../scripts/export_latex_receipt.py --upstream build/contract-upstream --started-at "$latex_evidence_started_at"
       - name: Make generated engine evidence readable
         if: always()
         run: |
@@ -79,9 +89,12 @@ jobs:
             engines/latex/build/coverage/coverage.xml
             engines/latex/build/verification/
             engines/latex/build/replay/
+            engines/latex/build/replay-evidence/
             engines/latex/build/contract/latex-native-report.json
             engines/latex/build/a11y-readiness.json
             engines/latex/build/rights-preflight.json
+            engines/latex/build/latex-requirement-status.json
+            engines/latex/build/verification-receipt.json
           if-no-files-found: error
           retention-days: 14
 
