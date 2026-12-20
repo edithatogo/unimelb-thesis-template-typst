@@ -9,7 +9,7 @@
 #import "@preview/i-figured:0.2.4"
 #import "@preview/tablex:0.0.9": gridx, hlinex, tablex, vlinex
 #import "@preview/unify:0.8.1": unit
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #import "@preview/fletcher:0.6.0" as fletcher: diagram, edge, node
 #import "@preview/lovelace:0.3.1": *
 #import "@preview/numbly:0.1.0": numbly
