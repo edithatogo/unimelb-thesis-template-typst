@@ -1,0 +1,19 @@
+[run]
+branch = True
+relative_files = True
+source_pkgs =
+    scripts.preflight
+    scripts.check_packages
+    scripts.validate_template
+    scripts.check_repository_policy
+    scripts.thesis_contract
+    scripts.typst_contract_adapter
+    scripts.native_evidence
+    scripts.package_template
+    scripts.submission_policy
+    scripts.replay_build
+    scripts.requirement_evidence
+
+[report]
+precision = 2
+show_missing = True

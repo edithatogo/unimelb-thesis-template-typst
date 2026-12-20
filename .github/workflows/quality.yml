@@ -1,0 +1,190 @@
+name: Quality gates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  compile:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, draft, screen, print]
+    uses: edithatogo/repository-standards/.github/workflows/typst-ci.yml@c8ca38b069c7388303863fdc2d80080303dca2f9 # received shared formatter workflow; identical reviewed blob
+    with:
+      root-file: thesis.typ
+      output-file: build/thesis-${{ matrix.profile }}.pdf
+      artifact-name: typst-thesis-${{ matrix.profile }}
+      profile: ${{ matrix.profile }}
+
+  workflow-lint:
+    name: Workflow lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install checksum-verified actionlint
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            --output "$RUNNER_TEMP/actionlint.tar.gz" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -version
+      - name: Validate every workflow
+        run: |
+          mkdir -p build
+          "$RUNNER_TEMP/actionlint" 2>&1 | tee build/actionlint.log
+      - name: Retain lint evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: workflow-lint
+          path: build/actionlint.log
+          if-no-files-found: error
+          retention-days: 14
+
+  verify:
+    name: Verify template and properties
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        with:
+          typst-version: "0.15.1"
+      - name: Install pinned validation tooling
+        run: python -m pip install --requirement requirements-dev.txt
+      - name: Install PDF validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends qpdf poppler-utils util-linux
+      - name: Run the repository verification command
+        env:
+          TYPST_PACKAGE_CACHE_PATH: ${{ runner.temp }}/typst-package-cache
+        run: |
+          mkdir -p build
+          make verify VERIFY_ARGS="--replay-package-cache ${TYPST_PACKAGE_CACHE_PATH} --replay-isolation privileged-network" 2>&1 | tee build/verify.log
+      - name: Verify requirement receipt and tamper controls
+        run: |
+          python -m unittest discover -s tests/evidence -p test_qualify.py -v
+          python - <<'PY'
+          from datetime import datetime, timedelta
+          import importlib.util
+          import json
+          from pathlib import Path
+          native = json.loads(Path("build/verification/report.json").read_text())
+          spec = importlib.util.spec_from_file_location("evidence_qualify", "tests/evidence/qualify.py")
+          driver = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(driver)
+          finish = datetime.fromisoformat(native["finished_at_utc"].replace("Z", "+00:00"))
+          raise SystemExit(driver.main([
+              "--not-before", native["started_at_utc"],
+              "--review-by", (finish + timedelta(days=7)).isoformat(),
+          ]))
+          PY
+      - name: Retain verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: template-verification
+          path: |
+            build/verify.log
+            build/property-tests.json
+            build/contract/
+            build/verification/
+            build/verifier-watchdog/
+            build/requirement-evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development, unknown
+          comment-summary-in-pr: never
+          show-openssf-scorecard: false
+          retry-on-snapshot-warnings: true
+          retry-on-snapshot-warnings-timeout: 60
+
+  scheduled-properties:
+    name: Extended property corpus
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Exercise the bounded extended corpus
+        run: |
+          mkdir -p build
+          python tests/test_properties.py --seed 20261115 --cases 512 \
+            --report build/property-tests-scheduled.json 2>&1 | tee build/property-tests-scheduled.log
+      - name: Retain replay evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extended-property-evidence
+          path: |
+            build/property-tests-scheduled.json
+            build/property-tests-scheduled.log
+          if-no-files-found: error
+          retention-days: 30

@@ -70,18 +70,14 @@
 }
 
 #let abbreviation-table() = {
-  if abbreviations.len() == 0 {
-    none
-  } else {
+  if abbreviations.len() > 0 {
     table(
       columns: 3,
       column-gutter: 1em,
-      [*Term*, *Abbreviation*, *Definition*],
-      ..abbreviations.map(entry => [
-        entry.key,
-        entry.short,
-        entry.long
-      ]),
+      table.header([*Term*], [*Abbreviation*], [*Definition*]),
+      ..abbreviations
+        .map(entry => (entry.key, entry.short, entry.long))
+        .flatten(),
     )
   }
 }
@@ -116,31 +112,25 @@
 #let _abbrev-used = state("abbrev-used", (:))
 
 // Auto-expand abbreviation on first use (citation style)
-#let abbrev(short, expand: true) = {
+#let abbrev(short, expand: true) = context {
   if expand {
-    locate(loc => {
-      let used = _abbrev-used.at(loc)
-      if short not in used {
-        // First use - expand full form
+    let used = _abbrev-used.get()
+    if short not in used {
+      let entry = abbreviations.find(e => e.short == short)
+      if entry != none {
         _abbrev-used.update(used => used + ((short): true))
-        let entry = abbreviations.find(e => e.short == short)
-        if entry != none {
-          [#entry.key (#entry.short)]
-        } else {
-          // Unknown abbreviation - show as-is with warning
-          text(fill: red, weight: "bold")[#short (?) ]
-        }
+        [#entry.key (#entry.short)]
       } else {
-        // Subsequent use - show only abbreviation
-        [#short]
+        text(fill: red, weight: "bold")[#short (?) ]
       }
-    })
+    } else {
+      short
+    }
   } else {
-    [#short]
+    short
   }
 }
 
-// Get abbreviation with fallback
 #let get-abbrev(short, fallback: none) = {
   let entry = abbreviations.find(e => e.short == short)
   if entry != none {
@@ -153,9 +143,15 @@
 // Search abbreviations by pattern
 #let search-abbreviations(pattern, field: "key") = {
   abbreviations.filter(entry => {
-    let value = if field == "key" { entry.key } else if field == "short" {
+    let value = if field == "key" {
+      entry.key
+    } else if field == "short" {
       entry.short
-    } else if field == "long" { entry.long } else { "" }
+    } else if field == "long" {
+      entry.long
+    } else {
+      ""
+    }
     value.contains(pattern)
   })
 }
@@ -163,9 +159,15 @@
 // Get all abbreviations sorted by field
 #let get-sorted-abbreviations(sort-by: "key", reverse: false) = {
   let sorted = abbreviations.sorted(key: e => {
-    if sort-by == "key" { e.key } else if sort-by == "short" {
+    if sort-by == "key" {
+      e.key
+    } else if sort-by == "short" {
       e.short
-    } else if sort-by == "long" { e.long } else { e.key }
+    } else if sort-by == "long" {
+      e.long
+    } else {
+      e.key
+    }
   })
   if reverse {
     sorted.rev()
@@ -572,7 +574,9 @@
 
 // Interactive abbreviation builder
 #let build-abbrev-interactive(key, short: none, long: none) = {
-  let short-form = if short != none { short } else {
+  let short-form = if short != none {
+    short
+  } else {
     // Auto-generate abbreviation from key
     let words = key.split(" ")
     if words.len() == 1 {
@@ -582,7 +586,9 @@
     }
   }
 
-  let definition = if long != none { long } else {
+  let definition = if long != none {
+    long
+  } else {
     // Prompt for definition
     "Definition needed for: " + key
   }

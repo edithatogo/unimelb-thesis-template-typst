@@ -3,6 +3,10 @@
 *.png
 *.svg
 
+# Synthetic rendered-test images are versioned source inputs.
+!tests/rendered/**/*.png
+!tests/rendered/**/*.svg
+
 # Temporary files
 *.tmp
 *.log
@@ -31,6 +35,10 @@ Thumbs.db
 # Node modules (if any)
 node_modules/
 
+# Python validation/test caches
+__pycache__/
+*.py[cod]
+
 # Build directories
 build/
 dist/
@@ -39,3 +47,16 @@ out/
 # Personal files
 personal-notes.md
 drafts/
+
+# Coverage and isolated Python environments
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+
+# Licensed package starter resource and native initialized-template thumbnail.
+!template/assets/figures/example.svg
+!/thumbnail.png
+
+# Keep the declared synthetic replay asset in clean checkouts.
+!tests/replay/icon.svg

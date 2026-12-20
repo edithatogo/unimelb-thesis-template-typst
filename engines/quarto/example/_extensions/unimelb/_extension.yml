@@ -1,0 +1,13 @@
+# Share the maintained implementation; this nested book has its own extension lookup root.
+title: University of Melbourne thesis starter
+author: Thesis template contributors
+version: 0.2.0
+quarto-required: ">=1.11.9"
+contributes:
+  formats:
+    typst:
+      papersize: a4
+      fontsize: 11pt
+      template-partials:
+        - ../../../_extensions/unimelb/typst-template.typ
+        - ../../../_extensions/unimelb/typst-show.typ

@@ -4,20 +4,20 @@
 #import "./fonts.typ": font-theme, font-themes
 
 // Package imports
-#import "@preview/cetz:0.5.2"
-#import "@preview/codly:1.3.0": *
+#import "@preview/cetz:0.5.3"
+#import "@preview/codly:2.0.0" as codly
 #import "@preview/i-figured:0.2.4"
-#import "@preview/tablex:0.0.8": gridx, hlinex, tablex, vlinex
-#import "@preview/unify:0.7.0": unit
-#import "@preview/theorion:0.4.0": *
-#import "@preview/fletcher:0.5.1" as fletcher: diagram, edge, node
-#import "@preview/lovelace:0.3.0": *
+#import "@preview/tablex:0.0.9": gridx, hlinex, tablex, vlinex
+#import "@preview/unify:0.8.1": unit
+#import "@preview/theorion:0.6.0": *
+#import "@preview/fletcher:0.6.0" as fletcher: diagram, edge, node
+#import "@preview/lovelace:0.3.1": *
 #import "@preview/numbly:0.1.0": numbly
-#import "@preview/zebraw:0.4.0": zebraw
-#import "@preview/equate:0.2.1": *
-#import "@preview/showybox:2.0.1": showybox
+#import "@preview/zebraw:0.6.3": zebraw
+#import "@preview/equate:0.3.4": *
+#import "@preview/showybox:2.0.4": showybox
 #import "@preview/codetastic:0.2.2": qrcode
-#import "@preview/glossarium:0.5.1": gls, glspl, make-glossary, print-glossary
+#import "@preview/glossarium:0.5.10": gls, glspl, make-glossary, print-glossary
 
 #let make-thesis-style(font_theme: "unimelb", profile: "default") = {
   let fonts = font-theme(name: font_theme)
@@ -150,9 +150,9 @@
 // =================================
 
 // Configure codly for code highlighting with comprehensive language support
-#show: codly-init.with()
+#show raw.where(block: true): codly.new
 
-#codly(
+#show: codly.lang-set_(
   languages: (
     rust: (name: "Rust", icon: "🦀", color: rgb("#000000")),
     python: (name: "Python", icon: "🐍", color: rgb("#3776AB")),
@@ -169,9 +169,8 @@
   ),
   display-name: true,
   display-icon: true,
-  zebra-fill: rgb("#f8f8f8"),
-  radius: 3pt,
 )
+#show: codly.line-set_(fill: (rgb("#f8f8f8"), none), radius: 3pt)
 
 // Enhanced code block with captioning and consistent styling
 #let code-block(
@@ -245,34 +244,11 @@
 // Utility Functions
 // =================================
 
-// Profile-aware image function with compression for draft/screen profiles
+// Forward native image inputs and options without changing their decoder.
+// The format option describes the input; it is not a conversion or compression
+// request. Draft, screen, print and default preserve the supplied image here.
 #let thesis-image(path, ..args) = {
-  let profile = sys.inputs.at("profile", default: "default")
-
-  // Apply compression optimizations based on profile
-  if profile == "draft" {
-    // Maximum compression for draft - convert to low-quality PNG
-    if path.ends-with(".svg") {
-      image(path, ..args)
-    } else {
-      // Force PNG conversion with potential quality loss for faster compilation
-      image(path, format: "png", ..args)
-    }
-  } else if profile == "screen" {
-    // Balanced compression for screen viewing
-    if path.ends-with(".svg") {
-      image(path, ..args)
-    } else {
-      // Convert to PNG for web-optimized compression
-      image(path, format: "png", ..args)
-    }
-  } else if profile == "print" {
-    // High quality for print - preserve original format and quality
-    image(path, ..args)
-  } else {
-    // Default profile - standard handling
-    image(path, ..args)
-  }
+  image(path, ..args)
 }
 
 // Format dates

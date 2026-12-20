@@ -1,7 +1,7 @@
 # Makefile for University of Melbourne Thesis Template
 # Provides automated compile/watch/clean recipes with profile support
 
-.PHONY: help compile compile-sample compile-all compile-parallel compile-timed watch watch-sample watch-all clean clean-all clean-profile clean-logs clean-build clean-cache full-clean profiles test validate status profile-build
+.PHONY: verify-python verify-typst coverage verify verify-source test-properties test-properties-deep help compile compile-sample compile-all compile-parallel compile-timed watch watch-sample watch-all clean clean-all clean-profile clean-logs clean-build clean-cache full-clean profiles test validate status profile-build
 
 # Default target
 help:
@@ -26,6 +26,12 @@ help:
 	@echo "  profiles                        - List available build profiles"
 	@echo "  status                          - Show build status and file information"
 	@echo "  profile-build [PROFILE=<profile>] - Analyze build performance and dependencies"
+	@echo "  verify                          - Run source, property and PDF verification"
+	@echo "  verify-source                   - Run source validation and bounded properties"
+	@echo "  verify-python                   - Unit tests and source/policy checks"
+	@echo "  verify-typst                    - Compile and validate thesis/sample PDFs"
+	@echo "  coverage                        - Measure Python validation-tool coverage"
+	@echo "  test-properties-deep            - Run the larger replayable property suite"
 	@echo "  test                            - Run validation tests"
 	@echo "  validate                        - Run preflight validation"
 	@echo "  help                            - Show this help message"
@@ -90,13 +96,19 @@ compile-parallel: validate_profile
 	@echo "Compiling thesis and sample chapter in parallel with profile: $(PROFILE)"
 	@if [ "$(PROFILE)" = "default" ]; then \
 		($(TYPST_COMPILE) $(THESIS_SRC) $(THESIS_OUT) && echo "Thesis compiled: $(THESIS_OUT)") & \
+		thesis_pid=$$!; \
 		($(TYPST_COMPILE) $(SAMPLE_SRC) $(SAMPLE_OUT) && echo "Sample chapter compiled: $(SAMPLE_OUT)") & \
-		wait; \
+		sample_pid=$$!; \
 	else \
 		($(TYPST_COMPILE) --input profile=$(PROFILE) $(THESIS_SRC) $(THESIS_OUT) && echo "Thesis compiled: $(THESIS_OUT)") & \
+		thesis_pid=$$!; \
 		($(TYPST_COMPILE) --input profile=$(PROFILE) $(SAMPLE_SRC) $(SAMPLE_OUT) && echo "Sample chapter compiled: $(SAMPLE_OUT)") & \
-		wait; \
-	fi
+		sample_pid=$$!; \
+	fi; \
+	compile_status=0; \
+	wait "$$thesis_pid" || compile_status=$$?; \
+	wait "$$sample_pid" || compile_status=$$?; \
+	exit "$$compile_status"
 	@echo "Parallel compilation complete"
 
 # Timed compilation
@@ -273,3 +285,54 @@ profile-build: validate_profile
 	@if [ -f "$(THESIS_OUT)" ]; then \
 		echo "Output size: $$(du -h "$(THESIS_OUT)" | cut -f1)"; \
 	fi
+
+# Required contribution gate. Install requirements-dev.txt for contract validation.
+# Override PROPERTY_SEED / PROPERTY_CASES to replay a recorded failure.
+PYTHON ?= python3
+VERIFY_ARGS ?=
+PROPERTY_SEED ?= 20261115
+PROPERTY_CASES ?= 64
+
+verify-source:
+	$(PYTHON) -m compileall -q scripts tests
+	$(PYTHON) scripts/validate_template.py
+	$(MAKE) --no-print-directory test-properties
+
+verify: verify-source
+	$(PYTHON) scripts/verify.py $(VERIFY_ARGS)
+
+test-properties:
+	$(PYTHON) tests/test_properties.py --seed $(PROPERTY_SEED) --cases $(PROPERTY_CASES) --report build/property-tests.json
+
+test-properties-deep:
+	$(PYTHON) tests/test_properties.py --seed $(PROPERTY_SEED) --cases 512 --report build/property-tests-scheduled.json
+
+# Extend the issue #4 verification gate without replacing its properties/PDF checks.
+verify: verify-python
+
+verify-python: verify-contract
+	$(PYTHON) -m unittest discover -s tests/maintenance -v
+	$(PYTHON) scripts/validate_template.py
+	$(PYTHON) scripts/check_packages.py
+	$(PYTHON) scripts/check_repository_policy.py --desired .github/rulesets/solo-maintainer.json
+
+verify-typst:
+	$(PYTHON) scripts/verify.py $(VERIFY_ARGS)
+
+coverage:
+	@mkdir -p build
+	$(PYTHON) -m coverage erase
+	$(PYTHON) -m coverage run -m unittest discover -s tests/maintenance -v
+	$(PYTHON) -m coverage run --append -m unittest discover -s tests/contract -v
+	$(PYTHON) -m coverage run --append -m scripts.thesis_contract check --report build/contract/report.json
+	$(PYTHON) -m coverage run --append -m scripts.thesis_contract normalize --set double_sided=false --output build/contract/normalized-example.json
+	$(PYTHON) -m coverage run --append -m scripts.check_packages
+	$(PYTHON) -m coverage xml -o build/coverage.xml
+	$(PYTHON) -m coverage json -o build/coverage.json
+	$(PYTHON) -m coverage report --show-missing --fail-under=80
+
+# Shared document contract: schema/API checks, not rendered conformance.
+.PHONY: verify-contract
+verify-contract:
+	$(PYTHON) -m unittest discover -s tests/contract -v
+	$(PYTHON) scripts/thesis_contract.py check --report build/contract/report.json

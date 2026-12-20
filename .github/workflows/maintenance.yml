@@ -1,0 +1,94 @@
+name: Maintenance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+  schedule:
+    - cron: "43 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maintenance-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-coverage:
+    name: Python validation coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Install coverage tooling
+        run: python -m pip install --requirement requirements-dev.txt
+      - name: Verify pinned Conductor and active context
+        run: |
+          python scripts/conductor_runtime.py check --track thesis_consolidation_20261212
+          python scripts/conductor_runtime.py check --track umthesis_v1_20261115
+      - name: Verify preserved engine source inventory
+        run: python scripts/verify_thesis_imports.py
+      - name: Verify Python tools and desired policy
+        run: make verify-python PYTHON=python
+      - name: Measure Python validation-tool coverage
+        run: make coverage PYTHON=python
+      - name: Retain measured coverage reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: maintenance-evidence
+          path: |
+            build/coverage.xml
+            build/coverage.json
+          if-no-files-found: error
+          retention-days: 14
+
+  coverage-upload:
+    needs: python-coverage
+    # Fork PRs retain reports without entering a job that can request an OIDC token.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: maintenance-evidence
+          path: build
+      - name: Upload measured coverage using OIDC
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: build/coverage.xml
+          flags: validation-tools
+          name: python-validation-tools
+          use_oidc: true
+          fail_ci_if_error: true
+          disable_search: true
+          disable_telem: true
+          version: "v11.3.2"

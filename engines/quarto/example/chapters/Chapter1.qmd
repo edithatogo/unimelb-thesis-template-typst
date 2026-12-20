@@ -1,0 +1,110 @@
+# Introduction {#sec-introduction}
+
+This chapter serves as an introduction to the thesis template and demonstrates various features, including citations, figures, tables, equations, and code listings.
+This is a synthetic demonstration; its successful render does not establish University submission approval.
+Key works in the field of document preparation include those by Knuth [@Knuth1984] and Lamport [@Lamport1986].
+The same source renders through Typst, LaTeX and HTML. We also use a Support Vector Machine (SVM).
+Further resources can be found on the Comprehensive TeX Archive Network (CTAN) [@CTAN].
+
+## Citations and Bibliography {#sec-citations}
+
+Quarto resolves citations from the declared BibTeX bibliography for each output format.
+Here are some examples of citation commands:
+
+*   `@key`: Basic citation, e.g., [@Reference1].
+*   Parenthetical citation, e.g., [@Reference2].
+*   Textual citation, e.g., @Reference3 showed that...
+*   Context-aware citation, e.g., [@Hao2023].
+*   Multiple citations: [@Reference1; @Reference2].
+*   Citations with page numbers: See [@Knuth1984, p. 15] for details.
+*   Another example: @Lamport1986 [see Chapter 3] provides an overview.
+
+The bibliography is automatically generated at the end of the document.
+
+## Figures and Subfigures {#sec-figures}
+
+Use SVG for this cross-format synthetic vector example. Asset paths are relative
+to the chapter and respect the case of the `Figures` directory.
+
+```r
+# Placeholder for the tikz figure.
+# In a real Quarto document, you could use the tikz-engine
+# or include a pre-rendered SVG/PDF.
+plot(1, type="n", xlab="", ylab="", axes=F)
+text(1, 1, "Placeholder for TikZ figure")
+```
+
+The R snippet is illustrative source, not an executed dependency of this template.
+
+![Synthetic process diagram.](../Figures/synthetic-process.png){#fig-tikz_example}
+
+@fig-tikz_example shows a simple figure. For more complex layouts, subfigures can be used, as shown in @fig-subfigures_example.
+
+::: {#fig-subfigures_example layout-ncol=2}
+
+![First synthetic subfigure.](../Figures/synthetic-process.png){#fig-subfigure_a}
+
+![Second synthetic subfigure.](../Figures/synthetic-process.png){#fig-subfigure_b}
+
+Example of two subfigures.
+:::
+
+Refer to subfigure @fig-subfigure_a or @fig-subfigure_b when discussing specific parts.
+
+## Tables {#sec-tables}
+
+The `booktabs` package is included for creating professional-quality tables. It encourages avoiding vertical rules and using horizontal rules sparingly.
+@tbl-example_table provides an illustration.
+
+| Item          | Value 1 (V) | Value 2 (A) |
+|---------------|-------------|-------------|
+| Measurement 1 | 123.45      | 67.8        |
+| Measurement 2 | 1.23        | 45.6        |
+| Measurement 3 | 9.0         | 7.8         |
+
+: An example table. {#tbl-example_table}
+
+## Mathematical Equations {#sec-equations}
+
+The `amsmath` package provides numerous environments for typesetting mathematics.
+Here's a simple numbered equation, Equation @eq-einstein:
+
+$$ E = mc^2 $${#eq-einstein}
+
+For a set of aligned equations, use the `aligned` environment and a Quarto label,
+as in @eq-aligned:
+
+$$
+\begin{aligned}
+    a + b &= c \\
+    x + y + z &= w
+\end{aligned}
+$$ {#eq-aligned}
+
+The `gathered` environment centers multiple equations under one portable label,
+as in @eq-gathered:
+
+$$
+\begin{gathered}
+    \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2} \\
+    \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}
+\end{gathered}
+$$ {#eq-gathered}
+
+Refer to @sec-introduction for more examples, or a specific @sec-equations.
+
+## Code Listings {#sec-code}
+
+Quarto supports code listings with syntax highlighting.
+@lst-python_example shows a Python example.
+
+```{#lst-python_example .python lst-cap="A simple Python function."}
+def greet(name):
+    """This function greets the person passed in as a parameter."""
+    print(f"Hello, {name}!")
+
+# Example usage
+greet("World")
+```
+
+This concludes the demonstration of common thesis elements.
