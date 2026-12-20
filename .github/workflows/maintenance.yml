@@ -71,14 +71,3 @@ jobs:
         with:
           name: maintenance-evidence
           path: build
-      - name: Upload measured coverage using OIDC
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          files: build/coverage.xml
-          flags: validation-tools
-          name: python-validation-tools
-          use_oidc: true
-          fail_ci_if_error: true
-          disable_search: true
-          disable_telem: true
-          version: "v11.3.2"
