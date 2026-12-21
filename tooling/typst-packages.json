@@ -31,7 +31,7 @@
     },
     {
       "name": "theorion",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "registry_source": "https://api.github.com/repos/typst/packages/contents/packages/preview/theorion?ref=main"
     },
     {
