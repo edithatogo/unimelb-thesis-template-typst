@@ -57,7 +57,12 @@ the Quality gates workflow retains the compilation evidence and PDFs. The Mainte
 `id-token: write`. Fork PRs still run checks and retain their evidence; they do
 not enter the OIDC upload job. Upload errors fail the upload job.
 
-## Dependency and bot inventory
+## Local maintenance and dependency updates
+
+For **Local agent maintenance**, the owner starts a `dry_run` on `main`.
+Review the patch before turning `dry_run` off and `allow_write_branch` on.
+The model runs again. Compare the new branch with the preview and run
+`make verify` before opening a pull request.
 
 Renovate's [Dependency Dashboard #7](https://github.com/edithatogo/unimelb-thesis-template-typst/issues/7)
 was observed with current workflow and Typst dependencies on 15 November 2026

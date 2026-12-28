@@ -37,6 +37,20 @@
   history and release checks. The owner will handle eligible retirement on the
   Mac. No visibility, archival or deletion action is authorized in this chat.
 
+## Owner-dispatched maintenance, 28 December 2026
+
+- [x] Match the published heading to its preview and document [the owner workflow](../../../docs/maintenance.md#local-maintenance-and-dependency-updates).
+  On `7416a57`, the [first preview](https://github.com/edithatogo/unimelb-thesis-template-typst/actions/runs/52373565773)
+  removed the Renovate paragraph and was rejected. The [insertion preview](https://github.com/edithatogo/unimelb-thesis-template-typst/actions/runs/52374211476)
+  preserved that paragraph. Two attempts to regenerate the insertion
+  ([first](https://github.com/edithatogo/unimelb-thesis-template-typst/actions/runs/52374797537),
+  [second](https://github.com/edithatogo/unimelb-thesis-template-typst/actions/runs/52375840321))
+  reached the step limit without publishing. The [heading preview](https://github.com/edithatogo/unimelb-thesis-template-typst/actions/runs/52376774574)
+  and the [new branch](https://github.com/edithatogo/unimelb-thesis-template-typst/actions/runs/52377200664)
+  matched across the full Git tree. The integrator applied the verified
+  insertion to the same document. Check the combined revision and its
+  receiving commit separately. Release and manuscript approval stay open.
+
 ## Current receiving qualification — 17 December 2026
 
 Live receiver ruleset [27266891](https://github.com/edithatogo/unimelb-thesis-template-typst/rules/27266891)
